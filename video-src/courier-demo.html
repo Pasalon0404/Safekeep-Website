@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Courier demo (video source)</title>
+<!--
+  Source for safekeepvault-courier.mp4. Every frame is drawn by render(t):
+      node video-src/render.js safekeepvault-courier.mp4 30 --page=courier-demo.html
+  The phone screens in courier-shots/ are captures of the live Courier app
+  (courier.safekeepbitcoin.com) on an emulated iPhone, sending and receiving a
+  sample payment-unsigned.psbt. Open with ?play to preview in real time.
+-->
+<style>
+  :root {
+    --bg: #0B0D10; --panel: #14171C; --line: #262B33;
+    --text: #F2F4F7; --muted: #A2AAB5; --dim: #6B7380;
+    --accent: #F7931A; --good: #3FB950; --bad: #F85149;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: 'Inter', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: radial-gradient(ellipse 1400px 900px at 50% 40%, #151922 0%, var(--bg) 70%); }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+  .el { will-change: transform, opacity; }
+  h1 { font-size: 84px; font-weight: 800; letter-spacing: -2px; line-height: 1.1; text-align: center; }
+  h2 { font-size: 64px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.15; text-align: center; }
+  p.sub { font-size: 40px; font-weight: 500; color: var(--muted); text-align: center; line-height: 1.35; }
+  .o { color: var(--accent); }
+  .g { color: var(--good); }
+  .r { color: var(--bad); }
+  .brand { font-size: 120px; font-weight: 800; letter-spacing: -3px; }
+  .eyebrow { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 26px; letter-spacing: 6px; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border: 2px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 32px; font-weight: 600; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--good); box-shadow: 0 0 16px var(--good); }
+
+  /* icons */
+  .icon { width: 220px; height: 220px; }
+  .icon svg { width: 100%; height: 100%; }
+  .row { display: flex; gap: 80px; align-items: center; justify-content: center; }
+
+  /* step cards */
+  .steps { display: flex; gap: 48px; }
+  .step { width: 500px; padding: 48px 40px; background: var(--panel); border: 2px solid var(--line); border-radius: 24px; text-align: center; }
+  .step .num { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #111; font-weight: 800; font-size: 40px; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; }
+  .step .ic { height: 150px; margin-bottom: 28px; }
+  .step .ic svg { height: 100%; }
+  .step h3 { font-size: 40px; font-weight: 700; margin-bottom: 14px; line-height: 1.2; }
+  .step p { font-size: 28px; color: var(--muted); line-height: 1.4; }
+
+  /* screenshots */
+  .shot { position: absolute; border-radius: 18px; overflow: hidden; border: 2px solid var(--line); box-shadow: 0 40px 120px rgba(0,0,0,0.6); background: #000; }
+  .shot img { display: block; width: 100%; }
+  .caption { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; }
+  .caption > span { display: inline-block; padding: 22px 44px; background: rgba(11,13,16,0.92); border: 2px solid var(--line); border-radius: 18px; font-size: 44px; font-weight: 700; }
+
+  /* flow diagram */
+  .device { width: 460px; padding: 40px; border-radius: 28px; border: 3px solid var(--line); background: var(--panel); text-align: center; }
+  .device .ic { height: 170px; margin-bottom: 20px; }
+  .device .ic svg { height: 100%; }
+  .device h3 { font-size: 40px; font-weight: 700; }
+  .device .tag { margin-top: 18px; font-size: 28px; font-weight: 600; }
+  .lane { position: relative; width: 560px; height: 260px; }
+  .packet { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 14px; background: #1B2028; border: 2px solid var(--line); font-size: 26px; font-weight: 600; white-space: nowrap; }
+  .packet svg { width: 40px; height: 40px; }
+
+  /* benefits */
+  .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; width: 1560px; }
+  .benefit { display: flex; gap: 30px; align-items: flex-start; padding: 36px 40px; background: var(--panel); border: 2px solid var(--line); border-radius: 22px; }
+  .benefit .bi { flex: 0 0 76px; height: 76px; border-radius: 18px; background: rgba(247,147,26,0.12); display: flex; align-items: center; justify-content: center; }
+  .benefit .bi svg { width: 44px; height: 44px; }
+  .benefit h3 { font-size: 38px; font-weight: 700; margin-bottom: 8px; }
+  .benefit p { font-size: 27px; color: var(--muted); line-height: 1.4; }
+
+  .url { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 64px; font-weight: 700; color: var(--accent); }
+  .ctas { display: flex; gap: 32px; }
+  .btn { padding: 24px 48px; border-radius: 14px; font-size: 36px; font-weight: 700; }
+  .btn.p { background: var(--accent); color: #111; }
+  .btn.s { border: 2px solid var(--line); color: var(--text); background: var(--panel); }
+
+  #progress { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--accent); }
+
+  /* features video */
+  .feat-head { position: absolute; top: 120px; left: 0; right: 0; text-align: center; }
+  .feat-head h2 { margin-top: 18px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; width: 1500px; }
+  .tiles { display: flex; gap: 44px; }
+  .tile { position: relative; width: 300px; height: 300px; background: var(--panel); border: 2px solid var(--line); border-radius: 26px;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+  .tile svg.ic { width: 120px; height: 120px; }
+  .tile .lbl { font-size: 32px; font-weight: 700; }
+  .strike { position: absolute; left: 30px; top: 50%; height: 8px; width: 240px; background: var(--bad); border-radius: 4px;
+            transform-origin: left center; transform: rotate(-35deg) scaleX(0); top: 230px; }
+  .alert { display: inline-flex; align-items: center; gap: 18px; padding: 22px 36px; border-radius: 16px; border: 2px solid var(--bad);
+           background: rgba(248,81,73,0.12); color: #FFB4AE; font-size: 34px; font-weight: 700; }
+  .tests { width: 1100px; background: #0E1116; border: 2px solid var(--line); border-radius: 22px; padding: 36px 48px;
+           font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 36px; }
+  .test { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1E232B; }
+  .test:last-child { border-bottom: 0; }
+  .test .res { color: var(--good); font-weight: 700; }
+  .alert.ok { border-color: var(--good); background: rgba(63,185,80,0.10); color: #9BE3A6; }
+  .stop { margin-top: 40px; }
+  .kb-row { display: flex; align-items: center; gap: 70px; }
+  .dev { width: 380px; padding: 40px 30px; background: var(--panel); border: 2px solid var(--line); border-radius: 26px; text-align: center; position: relative; }
+  .dev svg.ic { height: 140px; }
+  .dev h3 { font-size: 34px; font-weight: 700; margin-top: 18px; }
+  .dev .tag { font-size: 28px; font-weight: 600; margin-top: 10px; }
+  .clock { width: 260px; height: 260px; position: relative; }
+  .clock svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .clock .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 54px; font-weight: 700; }
+  .block { position: absolute; left: 0; right: 0; top: 22px; height: 170px; display: flex; align-items: center; justify-content: center; }
+  .block svg { width: 170px; height: 170px; }
+  .grid18 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; width: 1680px; }
+  .chip { padding: 26px 18px; background: var(--panel); border: 2px solid var(--line); border-radius: 16px; text-align: center; font-size: 27px; font-weight: 600; }
+  .chip.hot { border-color: var(--accent); color: var(--accent); }
+  .tooltag { position: absolute; top: 56px; left: 70px; display: inline-flex; align-items: center; gap: 16px; padding: 16px 30px;
+             background: rgba(11,13,16,0.92); border: 2px solid var(--accent); border-radius: 14px; font-size: 36px; font-weight: 800; color: var(--accent); }
+  .link-panel { position: absolute; right: 110px; top: 90px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .qrcard { background: #fff; border-radius: 22px; padding: 22px 22px 14px; box-shadow: 0 30px 90px rgba(0,0,0,0.6); text-align: center; }
+  .qrcard svg { display: block; }
+  .qrlbl { color: #0B0D10; font-size: 24px; font-weight: 700; margin-top: 6px; }
+  .wallets { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 1500px; }
+
+  /* courier demo */
+  .phone { position: absolute; width: 428px; padding: 14px; border-radius: 64px; background: #050608;
+           border: 3px solid #2C323B; box-shadow: 0 40px 120px rgba(0,0,0,0.65); }
+  .pscreen { position: relative; width: 400px; height: 672px; border-radius: 50px; overflow: hidden; background: #111; }
+  .pscreen img { position: absolute; inset: 0; width: 100%; display: block; }
+  .pscreen img.chunk { inset: auto; left:16.3px;top:174.5px;width:367.4px;height:367.4px; }
+  .laptop { position: absolute; width: 1040px; }
+  .lscreen { width: 1040px; height: 650px; border: 18px solid #050608; border-bottom-width: 26px; border-radius: 26px 26px 6px 6px;
+             overflow: hidden; background: #000; box-shadow: 0 40px 120px rgba(0,0,0,0.6); position: relative; outline: 3px solid #2C323B; }
+  .lscreen img { display: block; position: absolute; }
+  .lbase { width: 1180px; margin-left: -70px; height: 26px; background: linear-gradient(#2C323B, #15181D); border-radius: 0 0 26px 26px; }
+  .vtag { position: absolute; bottom: 18px; right: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 999px;
+          background: rgba(11,13,16,0.9); border: 2px solid var(--good); color: #9BE3A6; font-size: 24px; font-weight: 700; }
+  .flow { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .flow .lbl { font-size: 28px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .side { position: absolute; left: 120px; width: 900px; }
+  .side h2 { text-align: left; }
+  .side .sub { text-align: left; margin-top: 26px; }
+  .stack { display: flex; flex-direction: column; gap: 22px; margin-top: 46px; align-items: flex-start; }
+  .url.sm { font-size: 46px; }
+  .monitor { position: absolute; width: 560px; text-align: center; }
+  .monitor .mscreen { width: 560px; height: 350px; border: 16px solid #050608; border-radius: 18px; background: #14171C; outline: 3px solid #2C323B;
+                      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .monitor .stand { width: 120px; height: 60px; margin: 0 auto; background: #1B1F25; }
+  .monitor .foot { width: 260px; height: 14px; margin: 0 auto; background: #2C323B; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- C1 intro -->
+  <div class="scene" id="c1">
+    <div class="el" id="c1h" style="position:absolute;top:70px;left:0;right:0;text-align:center"><span class="eyebrow">SafeKeepVault</span><h1 style="margin-top:14px">The <span class="o">Courier</span></h1></div>
+    <div class="laptop el" id="c1l" style="left:200px;top:330px;transform-origin:center"><div class="lscreen"><img src="../v159-dashboard-top.png" style="width:1040px;left:-18px;top:-10px;width:1080px" alt=""><span class="vtag"><span class="dot"></span>Offline</span></div><div class="lbase"></div></div>
+    <div class="phone el" id="c1p" style="left:1330px;top:260px;transform:scale(0.92)"><div class="pscreen"><img id="c1p-a" src="courier-shots/home.png" alt=""></div></div>
+    <div class="flow el" id="c1f" style="left:1238px;top:560px"><svg width="90" height="60" viewBox="0 0 90 60" fill="none" stroke="#F7931A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h70M64 8l14 12-14 12M82 42H12M26 30L12 42l14 12"/></svg><span class="lbl">QR</span></div>
+    <div class="pills el" id="c1n" style="position:absolute;bottom:40px;left:210px;width:1500px"><span class="pill"><span class="r">&#10005;</span> No cables</span><span class="pill"><span class="r">&#10005;</span> No Wi-Fi</span><span class="pill"><span class="r">&#10005;</span> No USB swaps</span></div>
+  </div>
+
+  <!-- C2 install -->
+  <div class="scene" id="c2">
+    <div class="side" style="top:250px">
+      <div class="el" id="c2a"><span class="eyebrow">On your phone</span><h2 style="margin-top:18px">Add it to your<br>home screen</h2></div>
+      <div class="el" id="c2u" style="margin-top:40px"><span class="url sm">courier.safekeepbitcoin.com</span></div>
+      <div class="stack">
+        <span class="pill el" id="c2b0"><span class="dot"></span>Runs entirely in your browser</span>
+        <span class="pill el" id="c2b1"><span class="dot"></span>Works offline</span>
+        <span class="pill el" id="c2b2"><span class="dot"></span>Never uploads anything</span>
+      </div>
+    </div>
+    <div class="phone el" id="c2p" style="left:1290px;top:110px"><div class="pscreen"><img id="c2p-a" src="courier-shots/install.png" alt=""></div></div>
+  </div>
+
+  <!-- C3 phone -> vault -->
+  <div class="scene" id="c3">
+    <div class="el" id="c3h" style="position:absolute;top:56px;left:0;right:0;text-align:center"><span class="eyebrow">Transmit</span><h2 style="margin-top:12px">Phone <span class="o">&rarr;</span> Vault</h2></div>
+    <div class="phone el" id="c3p" style="left:150px;top:200px"><div class="pscreen"><img id="c3p-a" src="courier-shots/transmit-file.png" alt=""><img id="c3p-b" src="courier-shots/transmit-qr.png" alt=""></div></div>
+    <div class="flow el" id="c3f" style="left:660px;top:520px"><svg width="170" height="60" viewBox="0 0 170 60" fill="none" stroke="#F7931A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 12"><path d="M6 30h150"/><path d="M140 12l20 18-20 18" stroke-dasharray="0"/></svg><span class="lbl">Animated QR</span></div>
+    <div class="laptop el" id="c3l" style="left:850px;top:290px;width:960px"><div class="lscreen" style="width:960px;height:600px"><img src="../v158-psbt-signer-load.png" style="width:1500px;left:-372px;top:-14px" alt=""><span class="vtag"><span class="dot"></span>Offline</span></div><div class="lbase" style="width:1100px"></div></div>
+  </div>
+
+  <!-- C4 vault -> phone -->
+  <div class="scene" id="c4">
+    <div class="el" id="c4h" style="position:absolute;top:56px;left:0;right:0;text-align:center"><span class="eyebrow">Receive</span><h2 style="margin-top:12px">Vault <span class="o">&rarr;</span> Phone</h2></div>
+    <div class="laptop el" id="c4l" style="left:110px;top:290px;width:960px"><div class="lscreen" style="width:960px;height:600px"><img src="../tx finalized.png" style="width:1700px;left:-660px;top:-90px" alt=""><span class="vtag"><span class="dot"></span>Offline</span></div><div class="lbase" style="width:1100px"></div></div>
+    <div class="flow el" id="c4f" style="left:1090px;top:520px"><svg width="170" height="60" viewBox="0 0 170 60" fill="none" stroke="#F7931A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 12"><path d="M6 30h150"/><path d="M140 12l20 18-20 18" stroke-dasharray="0"/></svg><span class="lbl">Scan</span></div>
+    <div class="phone el" id="c4p" style="left:1340px;top:200px"><div class="pscreen"><img id="c4p-a" src="courier-shots/receive.png" alt=""><img id="c4p-b" src="courier-shots/scan1.png" alt=""><img id="c4p-c" src="courier-shots/scan2.png" alt=""><img id="c4p-d" src="courier-shots/scan3.png" alt=""><img id="c4p-e" src="courier-shots/complete.png" alt=""></div></div>
+  </div>
+
+  <!-- C5 relay -->
+  <div class="scene" id="c5">
+    <div class="el" id="c5h" style="position:absolute;top:56px;left:0;right:0;text-align:center"><span class="eyebrow">Relay</span><h2 style="margin-top:12px">Pass it straight on</h2></div>
+    <div class="phone el" id="c5p" style="left:330px;top:200px"><div class="pscreen"><img id="c5p-a" src="courier-shots/complete.png" alt=""><img id="c5p-b" src="courier-shots/relay.png" alt=""></div></div>
+    <div class="flow el" id="c5f" style="left:850px;top:520px"><svg width="170" height="60" viewBox="0 0 170 60" fill="none" stroke="#F7931A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 12"><path d="M6 30h150"/><path d="M140 12l20 18-20 18" stroke-dasharray="0"/></svg><span class="lbl">Relay</span></div>
+    <div class="monitor el" id="c5m" style="left:1080px;top:330px"><div class="mscreen"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#A2AAB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></svg><div style="font-size:34px;font-weight:700">Your wallet app</div><div class="g" style="font-size:26px;font-weight:600">Camera ready</div></div><div class="stand"></div><div class="foot"></div></div>
+  </div>
+
+  <!-- C6 close -->
+  <div class="scene" id="c6">
+    <div class="el" id="c6a"><h1>Your keys stay <span class="o">offline</span>.</h1></div>
+    <div class="el" id="c6b" style="margin-top:30px"><p class="sub">Only QR codes cross the gap.</p></div>
+    <div class="el" id="c6u" style="margin-top:80px"><span class="url">courier.safekeepbitcoin.com</span></div>
+  </div>
+
+  <div id="progress"></div>
+</div>
+
+<script>
+// ---------- timeline (seconds) ----------
+// Everything follows the narration (courier-narration.flac). LINES:
+// [line, start, end, [start of each phrase], [text of each phrase]], in seconds
+// into the narration. Until the narration is recorded these are estimates.
+const NARRATION_AT = 0.5;
+const LINES = [
+  [ 1,   0.10,   5.48, [0.1], ["The Courier moves files between SafeKeepVault and your phone, using nothing but QR codes."]],
+  [ 2,   6.28,   9.36, [6.28], ["No cables, no Wi-Fi, no swapping USB drives."]],
+  [ 3,  10.56,  15.18, [10.56], ["Open courier.safekeepbitcoin.com on your phone, and add it to your home screen."]],
+  [ 4,  15.98,  20.59, [15.98], ["It runs entirely in your browser, works offline, and never uploads anything."]],
+  [ 5,  21.79,  27.56, [21.79], ["To send a file to the vault, like an unsigned transaction, choose it under Transmit."]],
+  [ 6,  28.36,  34.90, [28.36], ["Your phone plays it as an animated QR code, and the vault reads it with its camera."]],
+  [ 7,  36.10,  41.87, [36.1], ["To bring something back, switch to Receive and point your phone at the vault's screen."]],
+  [ 8,  42.67,  46.52, [42.67], ["The Courier puts the file back together, ready to save."]],
+  [ 9,  47.72,  55.02, [47.72], ["Or tap Relay, and your phone plays it straight on to another camera, like your wallet on your computer."]],
+  [10,  56.22,  60.07, [56.22], ["Your keys stay offline. Only QR codes cross the gap."]],
+];
+const line = n => LINES.find(l => l[0] === n);
+const L = n => NARRATION_AT + line(n)[1];
+const E = n => NARRATION_AT + line(n)[2];
+const P = (n, i) => NARRATION_AT + line(n)[3][i];
+const frac = (n, f) => L(n) + (E(n) - L(n)) * f;
+
+const GROUPS = [['c1', 1, 2], ['c2', 3, 4], ['c3', 5, 6], ['c4', 7, 8], ['c5', 9, 9], ['c6', 10, 10]];
+const DURATION = +(E(10) + 2.8).toFixed(2);
+const SCENES = GROUPS.map(([id, first, last], i) => {
+  const start = i === 0 ? 0 : (E(GROUPS[i - 1][2]) + L(first)) / 2;
+  const end = i === GROUPS.length - 1 ? DURATION : (E(last) + L(GROUPS[i + 1][1])) / 2;
+  return [id, start, end];
+});
+const FADE = 0.45;
+const sceneStart = id => SCENES.find(s => s[0] === id)[1];
+const at = (id, t) => t - sceneStart(id);
+
+window.VOICEOVER = [{ file: 'courier-narration.flac', at: NARRATION_AT }];
+window.CAPTIONS = LINES.flatMap(([n, , end, parts, texts]) => parts.map((p, i) => ({
+  start: NARRATION_AT + p,
+  end: i + 1 < parts.length ? NARRATION_AT + parts[i + 1] - 0.05 : NARRATION_AT + end + 0.3,
+  text: texts[i],
+})));
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const inout = x => { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const $ = id => document.getElementById(id);
+
+function appear(id, lt, at, dur = 0.6, dy = 30) {
+  const k = ease((lt - at) / dur);
+  const el = $(id);
+  el.style.opacity = k;
+  el.style.transform = `translateY(${(1 - k) * dy}px)`;
+}
+function pop(id, lt, at) {                          // quick scale-in
+  const k = ease((lt - at) / 0.4);
+  $(id).style.opacity = k;
+  $(id).style.transform = `scale(${0.85 + 0.15 * k})`;
+}
+
+function render(t) {
+  for (const [id, a, b] of SCENES) {
+    const el = $(id);
+    const isLast = b === DURATION;
+    el.style.opacity = (t >= a && t < b) ? Math.min(clamp((t - a) / FADE), isLast ? 1 : clamp((b - t) / FADE)) : 0;
+    el.style.display = (t >= a - 0.1 && t < b + 0.1) ? 'flex' : 'none';
+    if (el.style.display === 'none') continue;
+    const lt = t - a;
+    el.style.transform = `scale(${1 + 0.02 * clamp(lt / (b - a))})`;
+    SCENE_FN[id](lt, b - a);
+  }
+  $('progress').style.width = (t / DURATION * 100) + '%';
+}
+
+// a screenshot that drifts slowly up while its scene is on screen
+function drift(id, lt, d, px) { $(id).style.transform = `translateY(${-inout(lt / d) * px}px)`; }
+
+
+// show one of a phone's stacked screens, cross-fading from the previous one
+function screens(id, keys, times, lt) {
+  let cur = 0;
+  times.forEach((t, i) => { if (lt >= t) cur = i; });
+  keys.forEach((k, i) => {
+    const el = $(id + '-' + k);
+    const into = i === cur ? ease((lt - times[i]) / 0.3) : 0;
+    el.style.opacity = i === 0 && cur === 0 ? 1 : (i === cur ? into : (i === cur - 1 ? 1 : 0));
+  });
+}
+// the real animated QR: the Courier's three chunks, cycled at 7 frames a second
+const CHUNKS = ['chunk1.png', 'chunk2.png', 'chunk3.png'];
+function chunkOverlay(phoneId, on, lt) {
+  let img = $(phoneId + '-chunk');
+  if (!img) {
+    img = document.createElement('img'); img.id = phoneId + '-chunk'; img.className = 'chunk';
+    $(phoneId).querySelector('.pscreen').appendChild(img);
+  }
+  img.style.opacity = on ? 1 : 0;
+  const want = 'courier-shots/' + CHUNKS[Math.floor(Math.max(0, lt) * 7) % 3];
+  if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+}
+
+const SCENE_FN = {
+  c1(lt) {
+    appear('c1h', lt, 0.1, 0.8); appear('c1l', lt, 0.5); appear('c1p', lt, 0.8); appear('c1f', lt, at('c1', frac(1, 0.7)));
+    $('c1p').style.transform += ' scale(0.92)';
+    appear('c1n', lt, at('c1', L(2)) - 0.1);
+  },
+  c2(lt) {
+    appear('c2a', lt, 0.1); appear('c2p', lt, 0.3); appear('c2u', lt, at('c2', frac(3, 0.1)));
+    [0, 1, 2].forEach(i => appear('c2b' + i, lt, at('c2', frac(4, 0.05 + i * 0.3))));
+  },
+  c3(lt) {
+    appear('c3h', lt, 0.1); appear('c3p', lt, 0.3); appear('c3l', lt, 0.6);
+    const go = at('c3', L(6)) - 0.2;
+    screens('c3p', ['a', 'b'], [0, go], lt);
+    chunkOverlay('c3p', lt >= go + 0.3, lt);
+    appear('c3f', lt, go + 0.4);
+  },
+  c4(lt) {
+    appear('c4h', lt, 0.1); appear('c4l', lt, 0.3); appear('c4p', lt, 0.6);
+    const s = at('c4', frac(7, 0.45)), done = at('c4', L(8)) - 0.2;
+    screens('c4p', ['a', 'b', 'c', 'd', 'e'], [0, s, s + (done - s) * 0.33, s + (done - s) * 0.66, done], lt);
+    appear('c4f', lt, s - 0.3);
+  },
+  c5(lt) {
+    appear('c5h', lt, 0.1); appear('c5p', lt, 0.2);
+    const go = at('c5', frac(9, 0.18));
+    screens('c5p', ['a', 'b'], [0, go], lt);
+    chunkOverlay('c5p', lt >= go + 0.3, lt);
+    appear('c5f', lt, go + 0.4); appear('c5m', lt, at('c5', frac(9, 0.6)));
+  },
+  c6(lt) {
+    appear('c6a', lt, at('c6', L(10)) - 0.2, 0.8); appear('c6b', lt, at('c6', frac(10, 0.5))); appear('c6u', lt, at('c6', E(10)) + 0.3);
+  },
+};
+
+window.DURATION = DURATION;
+window.render = render;
+render(0);
+
+if (location.search.includes('play')) {
+  const t0 = performance.now();
+  (function loop() { const t = ((performance.now() - t0) / 1000) % DURATION; render(t); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
