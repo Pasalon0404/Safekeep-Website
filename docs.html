@@ -1796,10 +1796,15 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 </ol>
                 <p>
                     If anything is wrong after restarting, choose <strong>SafeKeepVault (previous version)</strong>
-                    in the menu that appears for three seconds at startup: the version you updated from is kept
+                    in the menu that appears at startup: the version you updated from is kept
                     until the next update. If an update fails, the version you&rsquo;re running is unchanged, and
                     <strong>Show update log</strong> says what went wrong. Making an Encrypted Backup before updating
                     is still a good habit.
+                </p>
+                <p>
+                    The menu waits 1 second on a flash drive flashed with v1.70 or later, and 3 seconds on one updated
+                    in place. Press an arrow key to stop it and choose. On some Macs the menu works only with the
+                    built-in keyboard, not an external one.
                 </p>
 
                 <h3 class="sub-heading" id="vault-size">Vault size</h3>
