@@ -949,7 +949,13 @@
                 </ul>
                 <p>
                     Next to the card, <strong>Health</strong> lists when this flash drive last made an encrypted
-                    backup, whether the Transfer Drive is ready, and the SafeKeep version. Below them,
+                    backup, whether the Transfer Drive is ready, and the SafeKeep version. Since v1.71 it also says
+                    when something in your vault has changed since your last Encrypted Backup, for example
+                    &ldquo;2 new notes, 1 edited document, 2FA codes changed&rdquo;, with a <strong>Back up now</strong>
+                    button, and lists items that weren&rsquo;t in that backup. SafeKeep tracks this by recording each
+                    file&rsquo;s name, size and a fingerprint at each backup, never its contents; after a backup made
+                    with an earlier version, your next backup starts tracking. The version line shows
+                    <strong>Update ready on the Transfer Drive</strong> when a newer update file is there. Below them,
                     <strong>What would you like to do?</strong> has a tile for each everyday task:
                     <strong>Sign a transaction</strong>, <strong>Show an address</strong>, <strong>Connect a wallet app</strong>,
                     <strong>Transfer files</strong> and <strong>Back up</strong>. Every tool is listed
@@ -1470,11 +1476,16 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 <h3 class="sub-heading" id="sign-export">Exporting the result</h3>
                 <p>
                     Once signed, step 4, <strong>Send back</strong>, offers several ways to return the result
-                    to your watch-only wallet. The primary method is a QR code &mdash; choose the format that
-                    matches your coordinator: Standard Base64 for Sparrow and BlueWallet, UR
-                    (<code>ur:crypto-psbt</code>, an animated QR that many mobile wallets prefer), Nunchuk
-                    Raw Hex, Electrum Raw Hex, or <strong>File (Courier)</strong>. Large PSBTs (over about 1,200 bytes) start on UR
-                    automatically, because they no longer fit cleanly in a single QR code. For an animated code, the
+                    to your watch-only wallet. The primary method is a QR code. SafeKeep asks
+                    <strong>Which wallet will you scan this with?</strong>: Sparrow, Specter, BlueWallet, Nunchuk,
+                    Electrum or another wallet. Choose once: SafeKeep shows the signed transaction in the format that
+                    wallet reads, tells you where to scan it in that wallet, and remembers your choice for every
+                    transaction after (since v1.71). Sparrow, Specter, BlueWallet and Nunchuk get an animated UR code
+                    (<code>ur:crypto-psbt</code>), which they read at any size. Electrum reads only one QR code, so it
+                    gets the transaction in one QR code, or as a file with steps for opening it in Electrum when the
+                    transaction is too large for one code. Before you choose a wallet, SafeKeep answers in the format
+                    the transaction came in. The <strong>Format</strong> list is still there if you need another
+                    format, including <strong>File (Courier)</strong>. For an animated code, the
                     <strong>Density</strong> and <strong>Speed</strong> sliders apply while it plays (Density starts the
                     loop again from the first piece).
                     <strong>File (Courier)</strong> plays the signed PSBT as a Courier file loop named
@@ -1496,7 +1507,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <a href="select%20format.png" target="_blank" rel="noopener">
                         <img class="img-elevated" src="select%20format.png" alt="Export format selection screen showing QR format options for different wallet coordinators">
                     </a>
-                    <figcaption>Choose the export format that matches your watch-only wallet. Different coordinators expect different formats &mdash; select the one for yours to ensure the signed transaction imports correctly. Shown here: <strong>UR</strong>, an animated QR code.</figcaption>
+                    <figcaption>The <strong>Format</strong> list, for when you need a format other than the one SafeKeep picked for your wallet. Shown here: <strong>UR</strong>, an animated QR code.</figcaption>
                 </figure>
 
                 <h3 class="sub-heading" id="sign-transfer-hub">Exporting via the Transfer Hub</h3>
@@ -2117,7 +2128,9 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         <strong>Encrypted Backup &mdash;</strong>
                         Exports a fully encrypted backup of your vault to the transfer drive.
                         Everything inside is sealed &mdash; file names included &mdash; until the
-                        correct password is entered. Type the password twice, or scan it once from a QR code.
+                        correct password is entered. A <strong>Select all</strong> box checks every item in one click
+                        (since v1.71); <strong>Master Seed</strong> keeps its own warning, where you type
+                        &ldquo;Yes&rdquo;. Type the password twice, or scan it once from a QR code.
                         A bar shows how strong the password is, and a weak one is refused: a backup can be copied
                         to a computer and guessed far faster than the vault. Your vault password works if it came
                         from a password manager or is 6 or more random words. A vault that opens with security keys
