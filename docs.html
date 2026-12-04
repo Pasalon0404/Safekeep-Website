@@ -1302,9 +1302,29 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 <h3 class="sub-heading" id="sign-ingest">Loading the PSBT</h3>
                 <p>
                     On the Dashboard, click <strong>Sign a transaction</strong> to open the <strong>PSBT Signer</strong>. Its four numbered steps are
-                    <strong>Load</strong>, <strong>Review</strong>, <strong>Sign</strong> and <strong>Send back</strong>. In step 1 you have two options for loading the unsigned transaction:
-                    scan a QR code displayed by your watch-only wallet, or load a <code>.psbt</code> file
-                    directly from the Transfer Drive.
+                    <strong>Load</strong>, <strong>Review</strong>, <strong>Sign</strong> and <strong>Send back</strong>. In step 1 you have three options for loading the unsigned transaction:
+                    scan a QR code displayed by your watch-only wallet, load a <code>.psbt</code> file
+                    directly from the Transfer Drive, or pick one from an ordinary USB flash drive.
+                </p>
+                <p id="sign-flash-drive">
+                    <strong>Carry transactions on a flash drive (since v1.72) &mdash;</strong> any USB flash drive
+                    formatted as ExFAT or MS-DOS (FAT) can carry <code>.psbt</code> files between your wallet and
+                    SafeKeep. In your wallet (for example Sparrow), save the unsigned transaction at the top of the
+                    flash drive, then plug it into the SafeKeep computer: the PSBT Signer lists
+                    <strong>Transactions on the flash drive</strong>. Pick one and SafeKeep copies it into memory, so
+                    you can unplug the drive straight away if you&rsquo;ll send the result back by QR code. On the
+                    signed screen, <strong>Save to the flash drive</strong> writes <code>NAME-signed.psbt</code> next to
+                    the original, checks that it reads back correctly, and ejects the drive. Each direction is your
+                    choice: the flash drive in and a QR code back, or the other way round. There&rsquo;s no Eject
+                    button: you can unplug the drive at any time except during the second or two of a save. It works
+                    in Temporary Sessions too.
+                </p>
+                <p>
+                    SafeKeep treats a flash drive you plug in as untrusted. It reads only ExFAT and FAT drives, mounts
+                    them read-only, and allows writing only while it saves the signed file. It never writes anything
+                    from your vault to the drive, and ignores any drive that holds a SafeKeep system or vault. A Mac
+                    drive formatted as APFS or Mac OS Extended can&rsquo;t be used: SafeKeep says so, and how to
+                    reformat it in Disk Utility.
                 </p>
                 <p>
                     <strong>Scan Unsigned PSBT</strong> also accepts a <code>.psbt</code> file sent with
@@ -1493,7 +1513,9 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <strong>Receive</strong>, and save the file for your wallet to open (for example Trezor Suite).
                     It&rsquo;s chosen automatically when the PSBT arrived through The Courier. You can also copy
                     or save the raw transaction hex for direct broadcast, or save the signed
-                    <code>.psbt</code> file back to the Transfer Drive to carry to your online computer.
+                    <code>.psbt</code> file back to the Transfer Drive to carry to your online computer. If the
+                    transaction came in on a USB flash drive, <strong>Save to the flash drive</strong> writes the signed
+                    file next to it (see <a href="#sign-flash-drive">Carry transactions on a flash drive</a>).
                 </p>
 
                 <figure class="os-showcase">
@@ -1843,7 +1865,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 </p>
                 <ol class="docs-list">
                     <li><strong>1. Note your fingerprint &mdash;</strong> write down the fingerprint and the three-word Seed Nickname shown on the Dashboard&rsquo;s wallet card (with no passphrase applied), so you can confirm the same seed after the update.</li>
-                    <li><strong>2. Make an encrypted backup &mdash;</strong> click <strong>Back up</strong> on the Dashboard (or <strong>Encrypted Backup</strong> under All tools &rarr; Backup &amp; Recovery) and select what to keep: Encrypted Notes, Documents, Application Settings, Saved Passphrases and 2FA Backup. We recommend leaving <strong>Master Seed</strong> unchecked and re-entering your seed from your paper backup in step 6 instead: it keeps the seed off the Transfer Drive, and it proves your paper backup works. The backup is saved to the Transfer Drive as a <code>.7z</code> file. Click <strong>Check this backup</strong> and enter its password to confirm it opens.</li>
+                    <li><strong>2. Make an encrypted backup &mdash;</strong> click <strong>Back up</strong> on the Dashboard (or <strong>Encrypted Backup</strong> under All tools &rarr; Backup &amp; Recovery) and select what to keep: Private Notes, Documents, Application Settings, Saved Passphrases and 2FA Backup. We recommend leaving <strong>Master Seed</strong> unchecked and re-entering your seed from your paper backup in step 6 instead: it keeps the seed off the Transfer Drive, and it proves your paper backup works. The backup is saved to the Transfer Drive as a <code>.7z</code> file. Click <strong>Check this backup</strong> and enter its password to confirm it opens.</li>
                     <li><strong>3. Copy the backup off the flash drive &mdash;</strong> click <strong>Send with the Courier</strong> and receive the backup on your phone with the <a href="courier.html">Courier Tool</a>. Or power down the vault, plug the flash drive into your everyday computer, and copy the <code>.7z</code> file from the <strong>TRANSFER</strong> drive to that computer or to another USB drive. It is encrypted, so it is safe to hold there briefly.</li>
                     <li><strong>4. Download, verify and flash the new release &mdash;</strong> follow the <a href="download.html">Download page</a>, including all three verification steps.</li>
                     <li><strong>5. Put the backup back &mdash;</strong> if you sent it to your phone, skip this step: you receive it with the Courier in step 6. Otherwise unplug and replug the freshly flashed drive so the computer sees its new <strong>TRANSFER</strong> drive, then copy the <code>.7z</code> file onto it.</li>
@@ -2192,14 +2214,14 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 <p class="wallet-sig-heading">Private Data</p>
                 <ul class="docs-list">
                     <li>
-                        <strong>Encrypted Notes &mdash;</strong>
-                        Encrypted notes stored inside the vault. Keep recovery instructions,
+                        <strong>Private Notes &mdash;</strong>
+                        Notes stored inside the encrypted vault (called Encrypted Notes before v1.72). Keep recovery instructions,
                         multisig details, and setup notes sealed within the vault. For your eyes only.
                         <strong>Paste</strong> in the note editor works at once, without asking for clipboard permission.
                     </li>
                     <li id="documents">
                         <strong>Documents &mdash;</strong>
-                        In <strong>Encrypted Notes &rarr; Documents</strong>, next to your notes, keep files such as a
+                        In <strong>Private Notes &rarr; Documents</strong>, next to your notes, keep files such as a
                         letter of instruction, a will, recovery steps or scans in the encrypted vault (since v1.68).
                         <ul style="margin: 0.65rem 0 0 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.93rem; color: var(--text-muted); line-height: 1.6;">
                             <li><strong>Import from Transfer Drive:</strong> choose a file on the Transfer Drive and it&rsquo;s saved in the vault, checked byte for byte. <strong>Remove it from the Transfer Drive after importing</strong> is checked by default, because the Transfer Drive isn&rsquo;t encrypted, and removing a file there isn&rsquo;t a secure erase.</li>
