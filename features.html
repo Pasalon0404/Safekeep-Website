@@ -160,7 +160,7 @@
                     <li><span class="tool-name">BIP-85 Child Seeds</span><span class="tool-sub">Make separate seeds from your main one</span></li>
                     <li><span class="tool-name">Seed QR Code</span><span class="tool-sub">Turn your seed into a QR code, then trace it, copy it square by square or print it over USB, with a line to cut along</span></li>
                     <li><span class="tool-name">Passphrase Library</span><span class="tool-sub">Save and load passphrases</span></li>
-                    <li><span class="tool-name">Output Descriptor</span><span class="tool-sub">Build, import, check and save wallets</span></li>
+                    <li><span class="tool-name">Output Descriptor</span><span class="tool-sub">Build, import, check, save and back up wallets</span></li>
                     <li><span class="tool-name">Seed XOR Splitter</span><span class="tool-sub">Split your seed into XOR shares</span></li>
                     <li><span class="tool-name">Shamir Backup</span><span class="tool-sub">Split your seed into Shamir shares</span></li>
                     <li><span class="tool-name">Encrypted Backup</span><span class="tool-sub">Back up the whole vault to one encrypted file</span></li>
@@ -206,7 +206,9 @@
                     The PSBT Signer &mdash; review and sign Bitcoin transactions
                     entirely offline. Load an unsigned PSBT via QR code, a file sent with The Courier, the Transfer Drive or any USB flash drive, then export your signature back across
                     to your wallet software. The review shows the total leaving your wallet, the inputs being spent and which of your
-                    saved wallets they come from, and lets you compare each payment address with the one you were given.
+                    saved wallets they come from, and lets you compare each payment address with the one you were given. It checks every signature
+                    in the transaction, including those from other devices, and warns you not to send one where a key
+                    reused a nonce, which would give that key away.
                     Nothing is committed until you've verified it yourself.
                 </figcaption>
             </figure>
