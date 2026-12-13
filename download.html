@@ -87,12 +87,101 @@
                 <p class="page-hero-tagline">
                     Three steps: download <strong>SafeKeepVault</strong>, check that it&rsquo;s genuine, and put it on a USB flash
                     drive of 8&nbsp;GB or more. Already have a SafeKeepVault flash drive? See <a href="#update">Updating</a>.
+                    Want to try it first? See <a href="#demo-file">the demo file</a>.
                 </p>
             </div>
 
+            <!-- Demo file -->
+            <section class="content-section" id="demo-file">
+                <h2 class="section-heading">Try it on your computer first</h2>
+                <p>
+                    The demo file is the whole SafeKeepVault app in a single web page. You download it, check it once and
+                    open it from your own computer. It works like the vault on a USB flash drive, with your own seed too,
+                    and it works with Wi-Fi off from the start. Nothing is kept: closing it erases everything. To continue
+                    later, make an Encrypted Backup and restore it next time.
+                </p>
+
+                <div class="notice-block">
+                    <p class="notice-title">It&rsquo;s a demo, not the vault</p>
+                    <p>
+                        It runs on your everyday computer, which may be online and may have software on it you don&rsquo;t
+                        know about. <strong>Turn Wi-Fi off before you open it, and don&rsquo;t use it for real funds.</strong>
+                        For real funds, use the offline vault on a USB flash drive (below).
+                    </p>
+                </div>
+
+                <div class="download-hero-block">
+                    <div class="download-primary">
+                        <a href="https://github.com/Pasalon0404/SafeKeepVault/releases/download/v1.74/SafeKeep-Demo-v1.74.html" class="btn-download-primary">
+                            Download the demo file
+                        </a>
+                        <span class="download-filesize">v1.74 &middot; 6.7 MB</span>
+                        <div class="sha256-block">
+                            <span class="sha256-label">SHA-256 &mdash; SafeKeep-Demo-v1.74.html</span>
+                            <code class="sha256-value">1be19801c70bd101d0c423d579f9336b77507259051e3bf83d21421b39494e24</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="verify-step">
+                    <div class="verify-step-header">
+                        <span class="verify-step-title">Check your download</span>
+                    </div>
+                    <p class="verify-step-desc">
+                        In the folder you downloaded it to, run:
+                    </p>
+                    <div class="os-tabs">
+                        <span class="os-tab-label active">macOS / Linux</span>
+                    </div>
+                    <div class="terminal-block">
+                        <pre><span class="term-prompt">$ </span><span class="term-cmd">shasum -a 256 SafeKeep-Demo-v1.74.html</span></pre>
+                    </div>
+                    <div class="os-tabs" style="margin-top: 0.75rem;">
+                        <span class="os-tab-label active">Windows (PowerShell)</span>
+                    </div>
+                    <div class="terminal-block">
+                        <pre><span class="term-prompt">PS </span><span class="term-cmd">Get-FileHash SafeKeep-Demo-v1.74.html -Algorithm SHA256</span></pre>
+                    </div>
+                    <p class="verify-note">
+                        The result must match the SHA-256 above exactly. If it doesn&rsquo;t, delete the file and download it again.
+                    </p>
+                </div>
+
+                <div class="verify-step">
+                    <div class="verify-step-header">
+                        <span class="verify-step-title">Check the signature too</span>
+                    </div>
+                    <p class="verify-step-desc">
+                        This also proves the file came from the developer. Put
+                        <a href="https://github.com/Pasalon0404/SafeKeepVault/releases/download/v1.74/SHA256SUMS.txt">SHA256SUMS.txt</a> and
+                        <a href="https://github.com/Pasalon0404/SafeKeepVault/releases/download/v1.74/SHA256SUMS.txt.asc">SHA256SUMS.txt.asc</a> in the same folder as the demo file. If you
+                        haven&rsquo;t imported the developer key yet, do <a href="#verify">Step 1 below</a> first. Then run:
+                    </p>
+                    <div class="os-tabs">
+                        <span class="os-tab-label active">macOS / Linux</span>
+                    </div>
+                    <div class="terminal-block">
+                        <pre><span class="term-prompt">$ </span><span class="term-cmd">gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</span>
+<span class="term-comment"># Expected: Good signature from "Anton &lt;anton@safekeepbitcoin.com&gt;"</span>
+
+<span class="term-prompt">$ </span><span class="term-cmd">shasum -a 256 -c --ignore-missing SHA256SUMS.txt</span>
+<span class="term-comment"># Expected output: SafeKeep-Demo-v1.74.html: OK</span></pre>
+                    </div>
+                    <p class="verify-note">
+                        <code>SHA256SUMS.txt</code> lists both the demo file and the USB flash drive image;
+                        <code>--ignore-missing</code> skips the one you didn&rsquo;t download.
+                    </p>
+                </div>
+
+                <p>
+                    To open it, double-click the file: it opens in your web browser. A warning screen comes first, and a
+                    banner at the bottom stays red while the computer is online and turns green once it&rsquo;s offline.
+                </p>
+            </section>
+
             <!-- Online demo -->
             <div class="notice-block">
-                <p class="notice-title">Not ready to set up a USB flash drive? See the tools in the online demo</p>
+                <p class="notice-title">Just want a quick look? See the tools in the online demo</p>
                 <p>
                     The <a href="https://demo.safekeepbitcoin.com/" target="_blank" rel="noopener">online demo</a> lets you
                     look through the tools in your browser, but it isn&rsquo;t a working vault: it only works with public demo
