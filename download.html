@@ -489,8 +489,8 @@
                 <h2 class="section-heading">For advanced users: build it yourself</h2>
                 <p>
                     Verifying the signature proves the release came from the developer. Building from source
-                    goes one step further: the image you flash contains exactly the code you reviewed, so a
-                    tampered release file is no longer a risk. <strong>SafeKeepVault</strong> is plain HTML and
+                    goes one step further: the image you flash is built from the code you
+                    cloned, so you don&rsquo;t rely on our release file. You still rely on the packages the build downloads. <strong>SafeKeepVault</strong> is plain HTML and
                     JavaScript plus a set of build scripts, with no compiled app committed to the repository.
                 </p>
                 <p>
@@ -551,7 +551,7 @@
 
                 <h3 class="sub-heading" id="build-limits">What building it yourself does and doesn&rsquo;t prove</h3>
                 <ul class="docs-list">
-                    <li><strong>It removes the risk of a tampered download &mdash;</strong> the image contains the code you cloned.</li>
+                    <li><strong>You don&rsquo;t rely on our release file &mdash;</strong> the image is built from the code you cloned.</li>
                     <li><strong>It doesn&rsquo;t review the packages it downloads &mdash;</strong> the build fetches Ubuntu packages, npm packages (pinned by <code>package-lock.json</code>) and Python packages (pinned by SHA-256 hash). Reviewing the repository does not review those.</li>
                     <li><strong>The app is reproducible &mdash;</strong> the app (<code>boot.html</code>) is a reproducible build: rebuilding the stamped commit gives byte-for-byte the same file, and <code>npm run verify-release</code> checks this (see <a href="https://github.com/Pasalon0404/SafeKeepVault/blob/main/VERIFYING.md" target="_blank" rel="noopener">VERIFYING.md</a>).</li>
                     <li><strong>The USB image isn&rsquo;t reproducible yet &mdash;</strong> a self-built <code>safekeep.img</code> won&rsquo;t match anyone else&rsquo;s hash. That&rsquo;s expected.</li>
