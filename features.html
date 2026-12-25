@@ -134,7 +134,7 @@
                     </li>
                     <li>
                         <span class="spec-label">A real lock</span>
-                        <span class="spec-desc">Locking clears your keys from memory and closes the encrypted vault, back to the password prompt. An Auto-Lock timer can do it for you.</span>
+                        <span class="spec-desc">Locking clears your keys from memory and closes the encrypted vault, back to the password prompt. An Auto-Lock timer can do it for you, after a 60-second countdown.</span>
                     </li>
                     <li>
                         <span class="spec-label">No device to order</span>
@@ -263,7 +263,9 @@
                     Trezor or other signing device, or hold several keys itself for one session. A <strong>Coldcard</strong> or
                     <strong>Trezor One</strong> can also plug straight into the vault: it reads the device&rsquo;s key when you set
                     up the wallet, and asks it for its signature after the vault adds its own. You approve each signature on the
-                    device&rsquo;s own screen. A COLDCARD&rsquo;s encrypted backup can also be brought in, over USB, with the
+                    device&rsquo;s own screen. SafeKeep can also finish a multisig transaction with a wallet that signs by QR
+                    code (tested with the SeedSigner 0.8.8 and Krux 26.11.0 software in an emulator, not on the devices
+                    themselves). A COLDCARD&rsquo;s encrypted backup can also be brought in, over USB, with the
                     Courier or from the Transfer Drive, to restore its wallet or add its multisig wallets and notes to your vault.
                     SafeKeep can also send a COLDCARD a passphrase or a seed over USB, so you don&rsquo;t type it on the
                     COLDCARD&rsquo;s keys, and a seed kept in the Seed Vault can be a cosigner key. If one vault would hold

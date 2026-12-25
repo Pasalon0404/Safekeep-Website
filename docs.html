@@ -329,6 +329,7 @@
                             <li><a href="#sign-review">Reviewing the transaction</a></li>
                             <li><a href="#sign-sign">Signing</a></li>
                             <li><a href="#sign-hardware">Co-signing with a Coldcard or Trezor</a></li>
+                            <li><a href="#sign-qr-hardware">Co-signing with a QR hardware wallet</a></li>
                             <li><a href="#sign-hardware-only">Signing with only a hardware wallet</a></li>
                             <li><a href="#sign-export">Exporting the result</a></li>
                             <li><a href="#sign-transfer-hub">Exporting via the Transfer Hub</a></li>
@@ -752,8 +753,7 @@
                     <li>
                         <strong>Encrypted backup (.7z) &mdash;</strong>
                         Import a previously encrypted vault archive created using the Encrypted Backup tool. This
-                        restores your entire environment&mdash;including all stored keys, passphrases, and
-                        custom configurations&mdash;onto a new or freshly flashed boot drive. A backup that isn&rsquo;t
+                        brings back everything the backup holds: your seed, Seed Vault, notes, documents, passphrases, 2FA codes and Device Options. It replaces what is in the vault now, so on a flash drive you already use, make a new backup first. A backup that isn&rsquo;t
                         on the flash drive yet can be received with the Courier: <strong>Receive a Backup with the
                         Courier</strong>.
                     </li>
@@ -952,7 +952,7 @@
                     backup, whether the Transfer Drive is ready, and the SafeKeep version. Since v1.71 it also says
                     when something in your vault has changed since your last Encrypted Backup, for example
                     &ldquo;2 new notes, 1 edited document, 2FA codes changed&rdquo;, with a <strong>Back up now</strong>
-                    button, and lists items that weren&rsquo;t in that backup. SafeKeep tracks this by recording each
+                    button, and lists items that weren&rsquo;t in that backup. Since v1.76 it notices changes to the Seed Vault too. SafeKeep tracks this by recording each
                     file&rsquo;s name, size and a fingerprint at each backup, never its contents; after a backup made
                     with an earlier version, your next backup starts tracking. The version line shows
                     <strong>Update ready on the Transfer Drive</strong> when a newer update file is there. Below them,
@@ -1474,6 +1474,24 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     </p>
                 </div>
 
+                <h3 class="sub-heading" id="sign-qr-hardware">Co-signing with a QR hardware wallet</h3>
+                <p>
+                    Since v1.76, <strong>SafeKeepVault</strong> can finish a multisig transaction with a hardware wallet
+                    that signs by QR code. Sign with the vault first, then on the <strong>Send back</strong> step:
+                </p>
+                <ol class="docs-list">
+                    <li><strong>Show the code &mdash;</strong> on the co-signing card, click <strong>Sign with a QR hardware wallet</strong>. Load the seed on the device, choose to scan, and point it at the QR code on the vault&rsquo;s screen.</li>
+                    <li><strong>Approve on the device &mdash;</strong> check the amounts and addresses on its own screen, then approve. Some devices show your change as a payment until they know the wallet: first show them the wallet&rsquo;s QR code from <a href="#output-descriptor">Output Descriptor</a>.</li>
+                    <li><strong>Take the signatures &mdash;</strong> when the device shows its own QR code, click <strong>Scan the Signed Reply</strong> and hold it up to the computer&rsquo;s camera. SafeKeep checks every signature before adding it.</li>
+                </ol>
+                <div class="notice-block">
+                    <p class="notice-title">Tested in an emulator, not on the devices</p>
+                    <p>
+                        This was tested with the SeedSigner 0.8.8 and Krux 26.11.0 software running in an emulator, not on
+                        the devices themselves. Try it with a small amount first.
+                    </p>
+                </div>
+
                 <h3 class="sub-heading" id="sign-hardware-only">Signing with only a hardware wallet</h3>
                 <p>
                     You can also use <strong>SafeKeepVault</strong> as a large-screen,
@@ -1613,7 +1631,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <li>
                         <strong>Auto-Lock &amp; Display Sleep &mdash;</strong>
                         In <strong>Device Options</strong>, set how many idle minutes pass before the vault
-                        locks itself or the screen goes dark. Set either to 0 to turn it off. SafeKeep never puts the
+                        locks itself or the screen goes dark. Type 0 to turn either off; emptying the box no longer does
+                        (since v1.76). Before Auto-Lock locks the vault, it counts down for 60 seconds: move the mouse or
+                        press a key to keep the vault open. It also works when no seed is loaded, and waits until a Restore
+                        or an update has finished. SafeKeep never puts the
                         computer to sleep: closing the lid or pressing a sleep key does nothing, so Auto-Lock and
                         Auto-Off keep counting while the lid is closed (since v1.69). If a computer sleeps anyway,
                         SafeKeep locks on waking once the Auto-Lock time has passed.
@@ -2022,7 +2043,11 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         strength meter shows the bits for each. Changing the separator or capitalization keeps the same words.
                         A generated passphrase doesn&rsquo;t need re-typing: write it down (or print it), then
                         type it back from your copy to unlock <strong>Save</strong>. <strong>Use this wallet now</strong>
-                        switches straight to the passphrase wallet. A printed backup always shows the fingerprint
+                        switches straight to the passphrase wallet. <strong>To rename one</strong>, change its nickname and
+                        save: SafeKeep asks whether to rename it or keep both. It also asks before replacing a passphrase
+                        that has the same nickname, and before you leave with one unsaved. A deleted passphrase is removed from the vault for good, but backups made earlier still contain it.
+                        <em>Before v1.76, deleting one only hid it until the next start, so delete any you don&rsquo;t want again.</em>
+                        A printed backup always shows the fingerprint
                         of the passphrase on it. <em>If you printed a passphrase backup with v1.36 or earlier while another
                         passphrase wallet was active, print it again: its fingerprint may be wrong.</em>
                     </li>
@@ -2048,7 +2073,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         the keys. <em>If you built a multisig descriptor before v1.41 and its verification addresses
                         showed &ldquo;error&rdquo;, build it again.</em>
                         <br><br>
-                        A typed passphrase must be typed a second time before the tool uses it, so a typo can&rsquo;t
+                        The tool uses the passphrase wallet you have switched on (since v1.76). <em>Before that, it used the wallet
+                        without the passphrase unless you also typed the passphrase here: see
+                        <a href="download.html#after-v1-76">what to check after updating</a>.</em>
+                        A passphrase typed here must be typed a second time before the tool uses it, so a typo can&rsquo;t
                         give you (or your cosigners) the key of a different, empty wallet. In multisig, Key 1 stays
                         hidden until the passphrase is confirmed. A passphrase loaded from the Library doesn&rsquo;t need
                         retyping.
@@ -2160,9 +2188,15 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         <strong>Send with the Courier</strong> sends it to your phone, and <strong>Check this
                         backup</strong> confirms it opens with its password. <strong>Check a Backup</strong>, on the
                         same screen, does this for any backup on the Transfer Drive: it shows whether the backup&rsquo;s
-                        seed is the one loaded now and what else it holds, and restores nothing. Restoring brings back
-                        only your data: notes, passphrases, 2FA codes, settings, documents and master seed. Anything
-                        else in a backup is skipped (since v1.69).
+                        seed is the one loaded now and what else it holds, including 2FA accounts and Seed Vault seeds
+                        (since v1.76), and restores nothing. The list shown before a Restore includes them too.
+                        <br><br>
+                        <strong>Restoring</strong> replaces everything in the vault, so make a new backup first. It brings back
+                        only your data: notes, passphrases, 2FA codes, Device Options, documents, master seed and Seed Vault.
+                        Anything else in a backup is skipped (since v1.69). A backup of 2FA codes alone can be restored too.
+                        <em>In v1.69 to v1.75, Restore left out the Seed Vault and still said it had worked. The backup files
+                        are complete: restore the same backup again with v1.76 (see
+                        <a href="download.html#after-v1-76">what to check after updating</a>).</em>
                         <br><br>
                         Since v1.68 a backup can include your <a href="#documents">Documents</a> (the
                         <strong>Documents</strong> item), and restoring shows how many documents a backup holds. In a backup
@@ -2218,6 +2252,9 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         Notes stored inside the encrypted vault (called Encrypted Notes before v1.72). Keep recovery instructions,
                         multisig details, and setup notes sealed within the vault. For your eyes only.
                         <strong>Paste</strong> in the note editor works at once, without asking for clipboard permission.
+                        <strong>To rename a note</strong>, change its title and save: SafeKeep asks whether to rename it or
+                        keep both. It also asks before replacing a note that has the same title, and before an unsaved note is
+                        lost, including when you lock, restart or power off. A deleted note stays deleted (since v1.76).
                     </li>
                     <li id="documents">
                         <strong>Documents &mdash;</strong>
@@ -2237,7 +2274,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         <strong>2FA Backup &mdash;</strong>
                         Backs up your authenticator (TOTP) secrets inside the encrypted vault. Scan the export QR
                         from Google Authenticator, or individual <code>otpauth://</code> codes, so you can restore
-                        your two-factor accounts if your phone is lost.
+                        your two-factor accounts if your phone is lost. Accounts can be deleted one at a time (since v1.76).
                     </li>
                 </ul>
 
@@ -2342,7 +2379,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <li><strong>Adding a seed &mdash;</strong> click <strong>Add a Seed</strong>, give it a name, and type its 12 or 24 words or <strong>Scan a SeedQR</strong>. While a temporary seed is loaded, <strong>Keep the Temporary Seed Here</strong> keeps that seed under the name you give.</li>
                     <li><strong>Looking after them &mdash;</strong> rename a seed, click <strong>Show words</strong> to see its words (SafeKeep asks first), or delete it. Deleting asks first too: without a written backup of its words, that wallet is lost. Keep a written backup of each seed.</li>
                     <li><strong>Switching from the Dashboard &mdash;</strong> once the Seed Vault holds a seed, the Dashboard has a <strong>Seed Vault &#9662;</strong> button listing the master seed and your stored seeds. Pick one, and signing, addresses and every tool use it. A banner shows which stored seed is in use, with its fingerprint, and <strong>Back to Master Seed</strong>. Switching clears any passphrase you applied, so apply it again if you need it.</li>
-                    <li><strong>What&rsquo;s stored where &mdash;</strong> stored seeds are encrypted in the vault on the flash drive, next to your master seed, so they&rsquo;re as safe as the vault. Encrypted Backup&rsquo;s seed option includes them, restoring that backup brings them back, and a factory reset erases them with the rest of the vault.</li>
+                    <li><strong>What&rsquo;s stored where &mdash;</strong> stored seeds are encrypted in the vault on the flash drive, next to your master seed, so they&rsquo;re as safe as the vault. Encrypted Backup&rsquo;s seed option includes them, restoring that backup brings them back (v1.69 to v1.75 left them out: restore the same backup again with v1.76), and a factory reset erases them with the rest of the vault.</li>
                     <li><strong>When it&rsquo;s off &mdash;</strong> a Temporary Session has no Seed Vault, and neither does a flash drive set not to keep the seed (see <a href="#seed-storage">Seed storage</a>).</li>
                     <li><strong>From a COLDCARD backup &mdash;</strong> when you restore or import a COLDCARD backup, the seeds from its Seed Vault that you check are kept here (see <a href="#coldcard-restore">Restoring from a COLDCARD backup</a>). To put a stored seed on a COLDCARD, use <a href="#coldcard-send-seed">Send a Seed to the Coldcard</a>.</li>
                 </ul>
