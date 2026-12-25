@@ -189,7 +189,7 @@
                     <li><strong>Privacy-minded &mdash;</strong> you&rsquo;d rather not have an order with your name and address tied to a Bitcoin device.</li>
                     <li><strong>Already own a hardware wallet &mdash;</strong> you want a second signer, or a backup in case your device fails or is lost.</li>
                     <li><strong>Building a multisig wallet &mdash;</strong> you want a 2-of-3 or larger setup without buying a device for every key.</li>
-                    <li><strong>Want to check everything &mdash;</strong> you want open code on ordinary hardware, with nothing you can&rsquo;t inspect.</li>
+                    <li><strong>Want to check everything &mdash;</strong> you want open code on ordinary hardware, and an app you can rebuild and compare.</li>
                 </ul>
             </section>
 
@@ -238,7 +238,7 @@
                             </tr>
                             <tr>
                                 <td>Fully open source</td>
-                                <td class="col-skv"><span class="tag-yes">Yes</span> — OS &amp; Application Software</td>
+                                <td class="col-skv"><span class="tag-part">Partial</span> — the app and build scripts are open source; the image also includes a prebuilt Chromium, Ubuntu packages and some closed firmware</td>
                                 <td><span class="tag-yes">Yes</span> — firmware &amp; hardware designs (the secure-element chip is closed)</td>
                                 <td><span class="tag-part">Partial</span> — source is published, but its license (MIT + Commons Clause) isn&rsquo;t open source</td>
                                 <td><span class="tag-no">No</span> — device OS is closed (Bitcoin app is open)</td>
@@ -312,7 +312,7 @@
                     </div>
                     <div class="threat-card">
                         <p class="threat-card-title">Closed-source firmware</p>
-                        <p>Every line of <strong>SafeKeepVault</strong> is open source and auditable. You are not trusting a manufacturer's word that the firmware is secure — you can read it, compile it, and verify it yourself. The app is a reproducible build: compiling a release's source gives byte-for-byte the same file, so you can check that the release is exactly the code you read.</p>
+                        <p><strong>SafeKeepVault</strong>&rsquo;s own code is open source: you can read it, and rebuild the app to check it. The flash drive image also includes software we didn&rsquo;t write or compile: Ubuntu packages, a prebuilt Chromium and some closed firmware. The app is a reproducible build: compiling a release's source gives byte-for-byte the same file, so you can check that the release is exactly the code you read.</p>
                     </div>
                     <div class="threat-card">
                         <p class="threat-card-title">Supply chain tampering</p>
