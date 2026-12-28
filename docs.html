@@ -337,6 +337,7 @@
                     </li>
                     <li><a href="#sessions">Locking &amp; device options</a>
                         <ul>
+                            <li><a href="#pull-drive">Emergency: pulling out the flash drive</a></li>
                             <li><a href="#seed-storage">Seed storage</a></li>
                             <li><a href="#coldcard-send">Sending a passphrase or seed to a Coldcard</a></li>
                             <li><a href="#trezor-settings">Trezor settings and recovery</a></li>
@@ -1038,8 +1039,10 @@
                     receive it with the Courier, then click <strong>Refresh</strong>.
                 </p>
                 <p>
-                    Removing the drive from a live vault session is a one-way action: as a security
-                    precaution, you cannot hot-swap it back in without rebooting the vault.
+                    <strong>Power off before you take the flash drive out.</strong> To carry files to another computer,
+                    use <strong>Power Off</strong> first. Pulling the drive out while SafeKeep is running turns the computer
+                    off at once, without saving (since v1.78). That is for emergencies: see
+                    <a href="#pull-drive">Emergency: pulling out the flash drive</a>.
                 </p>
             </section>
 
@@ -1161,7 +1164,7 @@
                 </ol>
 
                 <h3 class="wallet-heading" id="ww-sparrow">Sparrow <span style="font-weight: 400; font-size: 0.85rem; color: var(--text-muted);">(Desktop &mdash; Windows, macOS, Linux)</span></h3>
-                <p>Use these settings and steps for Sparrow, or pick <strong>Sparrow</strong> in <strong>Connect a wallet app</strong>. Sparrow can scan the key straight off the vault&rsquo;s screen. To use a file instead, move the flash drive to your online computer, or use the <strong>Courier Tool</strong> to send the JSON file straight to that computer: open <a href="courier.html">courier.safekeepbitcoin.com</a> on it, choose <strong>Receive</strong>, and point its webcam at the vault&rsquo;s screen. Don&rsquo;t relay the file through a cloud service, email or chat app: it holds your extended public key, which lets whoever sees it track every balance and transaction in the wallet.</p>
+                <p>Use these settings and steps for Sparrow, or pick <strong>Sparrow</strong> in <strong>Connect a wallet app</strong>. Sparrow can scan the key straight off the vault&rsquo;s screen. To use a file instead, power off and move the flash drive to your online computer, or use the <strong>Courier Tool</strong> to send the JSON file straight to that computer: open <a href="courier.html">courier.safekeepbitcoin.com</a> on it, choose <strong>Receive</strong>, and point its webcam at the vault&rsquo;s screen. Don&rsquo;t relay the file through a cloud service, email or chat app: it holds your extended public key, which lets whoever sees it track every balance and transaction in the wallet.</p>
 
                 <p class="wallet-sig-heading">Single Signature &mdash; by scanning</p>
                 <div class="vault-export-settings">
@@ -1273,7 +1276,7 @@
                 <ol class="wallet-steps">
                     <li>In <strong>SafeKeepVault</strong>, open <strong>Output Descriptor</strong> (under All tools &rarr; Keys &amp; Seeds) and build the descriptor for your wallet.</li>
                     <li>If this is a brand-new wallet that has never received funds, check the box to skip Bitcoin Core&rsquo;s blockchain rescan. Otherwise leave it unticked, so Core scans from the start of the chain and finds every past transaction.</li>
-                    <li>Click <strong>Export for Bitcoin Core (.json)</strong>. The file saves to your Transfer Drive. Move it to the computer running Bitcoin Core by moving the flash drive, or send it from the <strong>Transfer Hub</strong>.</li>
+                    <li>Click <strong>Export for Bitcoin Core (.json)</strong>. The file saves to your Transfer Drive. Move it to the computer running Bitcoin Core by powering off and moving the flash drive, or send it from the <strong>Transfer Hub</strong>.</li>
                     <li>In the folder holding the file, create an empty watch-only wallet, then import the file. The vault shows both commands with the exact file name; they look like this:
                         <pre>bitcoin-cli -named createwallet wallet_name=safekeep-watch disable_private_keys=true blank=true
 bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMPORT-&hellip;.json)"</pre>
@@ -1316,8 +1319,9 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     signed screen, <strong>Save to the flash drive</strong> writes <code>NAME-signed.psbt</code> next to
                     the original, checks that it reads back correctly, and ejects the drive. Each direction is your
                     choice: the flash drive in and a QR code back, or the other way round. There&rsquo;s no Eject
-                    button: you can unplug the drive at any time except during the second or two of a save. It works
-                    in Temporary Sessions too.
+                    button: you can unplug this second flash drive at any time except during the second or two of a save.
+                    Leave the SafeKeep flash drive in: pulling that one out <a href="#pull-drive">turns the computer
+                    off</a>. It works in Temporary Sessions too.
                 </p>
                 <p>
                     SafeKeep treats a flash drive you plug in as untrusted. It reads only ExFAT and FAT drives, mounts
@@ -1504,6 +1508,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     this session. To add more signatures, unplug the device, plug in the next one and repeat.
                     It works with multisig (m-of-n) and single-signature transactions.
                 </p>
+                <p>
+                    With no seed loaded, SafeKeep may not be able to verify the change address. If so, compare it with the
+                    one your wallet app shows: you must confirm that you checked it yourself before going on (since v1.78).
+                </p>
                 <figure class="os-showcase">
                     <a href="v162-welcome-temporary.png" target="_blank" rel="noopener">
                         <img class="img-elevated" src="v162-welcome-temporary.png" alt="Temporary Session welcome screen with Create a new wallet, I already have a backup, Sign with Hardware Wallet and Unlock my vault instead">
@@ -1556,7 +1564,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     retrieve the signed <code>.psbt</code> file after signing. Open the Transfer Hub
                     from the Dashboard (<strong>Transfer files</strong>), locate the signed file on the partition, and use the
                     <strong>Transmit</strong> button to send it via animated QR to the <strong>Courier Tool</strong> on
-                    your phone, or simply move the flash drive to your online machine and collect the file
+                    your phone, or power off, move the flash drive to your online machine and collect the file
                     directly from the Transfer partition. Files transmitted via QR can be received
                     directly on your computer at <a href="https://courier.safekeepbitcoin.com" target="_blank" rel="noopener">courier.safekeepbitcoin.com</a>.
                 </p>
@@ -1590,6 +1598,23 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         memory, the encrypted partition is closed, and the vault returns to the password
                         prompt. Locking never powers the machine off. Scan your QR, type your password or use
                         your <a href="#security-keys">security key</a> to continue.
+                    </li>
+                    <li>
+                        <strong>Power Off &mdash;</strong>
+                        The normal way to finish: click the power button on the Dashboard and choose <strong>Power Off</strong>.
+                        Take the flash drive out once the computer is off.
+                    </li>
+                    <li id="pull-drive">
+                        <strong>Emergency: pulling out the flash drive &mdash;</strong>
+                        Pull out the SafeKeep USB flash drive and the computer turns off at once, without asking and without
+                        saving (since v1.78). The vault on the drive stays encrypted. It is always on, in a Temporary Session
+                        too. Unplugging anything else, such as a second flash drive, a hardware wallet or a security key,
+                        doesn&rsquo;t trigger it.
+                        <ul style="margin: 0.65rem 0 0 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.93rem; color: var(--text-muted); line-height: 1.6;">
+                            <li><strong>It&rsquo;s for emergencies:</strong> to finish normally, use <strong>Power Off</strong>. Pulling the drive out during a save, a backup or an update can damage what is being written, and unsaved work is lost.</li>
+                            <li><strong>It only helps if the drive comes out:</strong> if someone takes the computer with the drive still in it, it keeps running.</li>
+                            <li><strong>Memory isn&rsquo;t erased:</strong> it fades, normally within seconds of the power going off. A specialist who reaches the computer at once might recover some of it.</li>
+                        </ul>
                     </li>
                     <li id="seed-storage">
                         <strong>Seed storage &mdash;</strong>
@@ -1642,7 +1667,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <li>
                         <strong>Auto-Off &mdash;</strong>
                         Also in <strong>Device Options</strong>, set how many idle minutes pass before SafeKeep
-                        powers itself off, clearing its memory (default 30). A 60-second warning comes first, and it
+                        powers itself off (default 30). A 60-second warning comes first, and it
                         also applies at the password prompt. Set it to 0 to stay on.
                     </li>
                     <li>
@@ -2021,7 +2046,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         Generates separate child wallets from your master seed &mdash; isolated wallets
                         for different purposes, all recoverable from one backup. Uses the passphrase applied
                         on the Dashboard; one you type must be typed twice, since a typo would make children
-                        your backup can&rsquo;t rebuild.
+                        your backup can&rsquo;t rebuild. The index is a whole number from 0 to 2147483647 and can&rsquo;t be
+                        blank (since v1.78). Write it down with the child seed: you need the same index to make that seed again.
                     </li>
                     <li>
                         <strong>Seed QR Code &mdash;</strong>
@@ -2075,7 +2101,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         <br><br>
                         The tool uses the passphrase wallet you have switched on (since v1.76). <em>Before that, it used the wallet
                         without the passphrase unless you also typed the passphrase here: see
-                        <a href="download.html#after-v1-76">what to check after updating</a>.</em>
+                        <a href="https://github.com/Pasalon0404/SafeKeepVault/releases/tag/v1.76" target="_blank" rel="noopener">the v1.76 checks</a>.</em>
                         A passphrase typed here must be typed a second time before the tool uses it, so a typo can&rsquo;t
                         give you (or your cosigners) the key of a different, empty wallet. In multisig, Key 1 stays
                         hidden until the passphrase is confirmed. A passphrase loaded from the Library doesn&rsquo;t need
@@ -2165,11 +2191,12 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <li>
                         <strong>Shamir Backup &mdash;</strong>
                         Splits your vault seed into Shamir (SLIP-39) shares for distributed backup: any 2 of 3,
-                        3 of 5, 4 of 7 or your own choice, so you can lose some shares and still recover. It works
+                        3 of 5, 4 of 7 or your own choice, so you can lose some shares and still recover. You can make from
+                        2 to 16 shares, with at least 2 required to recover. It works
                         like the Seed XOR Splitter: one share at a time, each checked against your paper, then a
                         final check. If you set a share passphrase under <strong>Advanced</strong>, the final check
                         asks for it again from memory; without it the shares can&rsquo;t be recovered.
-                        <strong>Check Shares I Already Have</strong> works the same way. Recover these shares with
+                        <strong>Check Shares I Already Have</strong> works the same way and takes up to 16 shares (since v1.78). Recover these shares with
                         <strong>SafeKeepVault</strong>: restoring them on a Trezor opens a different, empty wallet.
                         When recovering, SafeKeep shows both readings (made with SafeKeep, made on a Trezor) and
                         saves only the one you choose.
@@ -2195,8 +2222,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         only your data: notes, passphrases, 2FA codes, Device Options, documents, master seed and Seed Vault.
                         Anything else in a backup is skipped (since v1.69). A backup of 2FA codes alone can be restored too.
                         <em>In v1.69 to v1.75, Restore left out the Seed Vault and still said it had worked. The backup files
-                        are complete: restore the same backup again with v1.76 (see
-                        <a href="download.html#after-v1-76">what to check after updating</a>).</em>
+                        are complete: restore the same backup again with v1.78 (see
+                        <a href="download.html#after-v1-78">what to check after updating</a>).</em>
                         <br><br>
                         Since v1.68 a backup can include your <a href="#documents">Documents</a> (the
                         <strong>Documents</strong> item), and restoring shows how many documents a backup holds. In a backup
@@ -2275,6 +2302,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         Backs up your authenticator (TOTP) secrets inside the encrypted vault. Scan the export QR
                         from Google Authenticator, or individual <code>otpauth://</code> codes, so you can restore
                         your two-factor accounts if your phone is lost. Accounts can be deleted one at a time (since v1.76).
+                        Each account keeps its own number of seconds per code (since v1.78); most use 30. A QR code with
+                        no secret in it is refused. <em>If you saved an account whose code doesn&rsquo;t change every 30 seconds
+                        before v1.78, scan its setup QR code again and save (see
+                        <a href="download.html#after-v1-78">what to check after updating</a>).</em>
                     </li>
                 </ul>
 
