@@ -976,8 +976,8 @@
                     click it to see each one. It turns amber (&ldquo;Check security status&rdquo;) if any check fails.
                 </p>
                 <figure class="os-showcase">
-                    <a href="v159-dashboard-top.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="v159-dashboard-top.png" alt="SafeKeepVault Dashboard: the wallet card with LifeHash picture, the seed nickname &ldquo;Digital Wheat Crumble&rdquo; with a note that it is not part of the recovery words, fingerprint 5436D724, 24 words and No passphrase; the Health list; and the five task tiles">
+                    <a href="v179-dashboard-top.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-dashboard-top.png" alt="SafeKeepVault Dashboard: the wallet card with LifeHash picture, the seed nickname &ldquo;Digital Wheat Crumble&rdquo; with a note that it is not part of the recovery words, fingerprint 5436D724, 24 words and No passphrase; the Health list; and the five task tiles">
                     </a>
                     <figcaption>The top of the Dashboard: your wallet, Health, and the five everyday tasks.</figcaption>
                 </figure>
@@ -1078,8 +1078,8 @@
                     fingerprint and path the app should show, so you can check the key arrived correctly.
                 </p>
                 <figure class="os-showcase">
-                    <a href="v158-connect-specter.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="v158-connect-specter.png" alt="Connect a Wallet App screen with Specter selected, the address type and wallet choices, the numbered steps for Specter Desktop and the Show the QR code button">
+                    <a href="v179-connect-specter.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-connect-specter.png" alt="Connect a Wallet App screen with Specter selected, the address type and wallet choices, the numbered steps for Specter Desktop and the Show the QR code button">
                     </a>
                     <figcaption><strong>Connect a wallet app</strong> with Specter picked: choose the address type and wallet, follow the steps, then show the QR code.</figcaption>
                 </figure>
@@ -1406,8 +1406,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 </p>
 
                 <figure class="os-showcase">
-                    <a href="confirm%20address.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="confirm%20address.png" alt="Transaction Audit screen showing destination address, BTC and satoshi amounts, fee, and the independent verification checkbox">
+                    <a href="v179-transaction-audit.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-transaction-audit.png" alt="Transaction Audit screen: the amount, mining fee, total leaving your wallet and verified change, then the destination address, a box to compare it with the one you were given, and the verification checkbox">
                     </a>
                     <figcaption>The <strong>Transaction Audit</strong> screen. Verify the destination address against an independent device, confirm the amount and fee, and check the verification box to unlock signing.</figcaption>
                 </figure>
@@ -1462,8 +1462,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     </li>
                 </ol>
                 <figure class="os-showcase">
-                    <a href="device-options-hardware.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="device-options-hardware.png" alt="Device Options showing the Coldcard and Trezor pairing sections">
+                    <a href="v179-device-options-hardware.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-device-options-hardware.png" alt="Device Options: Pair Coldcard, Send a Passphrase and Send a Seed to the Coldcard, Import from a COLDCARD Backup, Pair Trezor and the Trezor settings">
                     </a>
                     <figcaption>Pair a <strong>Coldcard</strong> or <strong>Trezor One</strong> once in <strong>Device Options</strong>.</figcaption>
                 </figure>
@@ -1474,10 +1474,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <figcaption>The Trezor PIN grid. The buttons have no numbers on purpose: you match the shuffled layout shown on the Trezor&rsquo;s own screen, so <strong>SafeKeepVault</strong> never learns your PIN.</figcaption>
                 </figure>
                 <figure class="os-showcase">
-                    <a href="hardware-cosign.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="hardware-cosign.png" alt="Co-signing card showing 1 of 2 signatures and Sign with Coldcard, Sign with Trezor and Sign with another seed buttons">
+                    <a href="v179-hardware-cosign.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-hardware-cosign.png" alt="Co-signing card showing 1 of 2 signatures and Sign with Coldcard, Sign with Trezor, Sign with a QR hardware wallet and Sign with another seed buttons">
                     </a>
-                    <figcaption>After the vault signs a 2-of-3, the co-signing card shows which keys have signed and offers <strong>Sign with Coldcard</strong>, <strong>Sign with Trezor</strong> or <strong>Sign with another seed</strong>.</figcaption>
+                    <figcaption>After the vault signs a 2-of-3, the co-signing card shows which keys have signed and offers <strong>Sign with Coldcard</strong>, <strong>Sign with Trezor</strong>, <strong>Sign with a QR hardware wallet</strong> or <strong>Sign with another seed</strong>.</figcaption>
                 </figure>
                 <div class="notice-block">
                     <p class="notice-title">Trezor needs full previous transactions</p>
@@ -1559,7 +1559,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     (<code>ur:crypto-psbt</code>), which they read at any size. Electrum reads only one QR code, so it
                     gets the transaction in one QR code, or as a file with steps for opening it in Electrum when the
                     transaction is too large for one code. Before you choose a wallet, SafeKeep answers in the format
-                    the transaction came in. The <strong>Format</strong> list is still there if you need another
+                    the transaction came in. The <strong>Format</strong> list is still there, under <strong>QR code settings</strong>, if you need another
                     format, including <strong>File (Courier)</strong>. For an animated code, the
                     <strong>Density</strong> and <strong>Speed</strong> sliders apply while it plays (Density starts the
                     loop again from the first piece).
@@ -1574,17 +1574,17 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 </p>
 
                 <figure class="os-showcase">
-                    <a href="tx%20finalized.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="tx%20finalized.png" alt="Transaction finalized export screen showing QR code export, raw transaction hex, and fallback Transfer Drive export options">
+                    <a href="v179-send-back.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-send-back.png" alt="Send back step: the finalized transaction, the signature check line, the wallet buttons with Sparrow picked, and the signed transaction as an animated QR code">
                     </a>
                     <figcaption>The <strong>Send back</strong> step. Point your watch-only wallet&rsquo;s camera at the QR code to import the signed transaction, or carry it over on the Transfer Drive. Once broadcast, you&rsquo;re done.</figcaption>
                 </figure>
 
                 <figure class="os-showcase">
-                    <a href="select%20format.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="select%20format.png" alt="Export format selection screen showing QR format options for different wallet coordinators">
+                    <a href="v179-qr-format.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-qr-format.png" alt="The Send back card with QR code settings open: the Format list set to UR, and the Density and Speed sliders">
                     </a>
-                    <figcaption>The <strong>Format</strong> list, for when you need a format other than the one SafeKeep picked for your wallet. Shown here: <strong>UR</strong>, an animated QR code.</figcaption>
+                    <figcaption>The <strong>Format</strong> list, under <strong>QR code settings</strong>, for when you need a format other than the one SafeKeep picked for your wallet. Shown here: <strong>UR</strong>, an animated QR code.</figcaption>
                 </figure>
 
                 <h3 class="sub-heading" id="sign-transfer-hub">Exporting via the Transfer Hub</h3>
@@ -1609,8 +1609,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 <p>Click <strong>Start Transmission Loop</strong> and hold the receiving device&rsquo;s camera up to the screen until it has every frame.</p>
 
                 <figure class="os-showcase">
-                    <a href="transfer%20hub.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="transfer%20hub.png" alt="SafeKeepVault Transfer Hub showing a list of files on the Transfer Drive including signed PSBT files ready for export">
+                    <a href="v179-transfer-hub.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-transfer-hub.png" alt="SafeKeepVault Transfer Hub showing a list of files on the Transfer Drive including signed PSBT files ready for export">
                     </a>
                     <figcaption>The <strong>Transfer Hub</strong> lists all files on the Transfer partition. Locate your signed <code>.psbt</code> file and transmit it via QR or carry it over on the flash drive to complete the workflow.</figcaption>
                 </figure>
@@ -2008,8 +2008,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     (Encrypted Backup). See <a href="#wallet-card">Your wallet on the Dashboard</a> for the rest of the screen.
                 </p>
                 <figure class="os-showcase">
-                    <a href="v159-dashboard.png" target="_blank" rel="noopener">
-                        <img class="img-elevated" src="v159-dashboard.png" alt="The full SafeKeepVault Dashboard: wallet card, Health, the five task tiles, All tools grouped into Keys and Seeds, Backup and Recovery, Signing and Transfer, and Private Data, and Device Options">
+                    <a href="v179-dashboard.png" target="_blank" rel="noopener">
+                        <img class="img-elevated" src="v179-dashboard.png" alt="The full SafeKeepVault Dashboard: wallet card, Health, the five task tiles, All tools grouped into Keys and Seeds, Backup and Recovery, Signing and Transfer, and Private Data, and Device Options">
                     </a>
                     <figcaption>The whole Dashboard: your wallet, the everyday tasks, every tool under <strong>All tools</strong>, and <strong>Device Options</strong> at the bottom.</figcaption>
                 </figure>
@@ -2219,8 +2219,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         Print PDF all work for it; the PDF leaves out the seed and passphrase rows. A descriptor without the
                         <code>&hellip;/&lt;0;1&gt;/*</code> ending gets a warning and can&rsquo;t be loaded.
                         <figure class="os-showcase">
-                            <a href="v158-output-descriptor-import.png" target="_blank" rel="noopener">
-                                <img class="img-elevated" src="v158-output-descriptor-import.png" alt="Output Descriptor's Import tab: Import a Wallet from Another App, with a paste box, Scan QR / UR / Courier and Load File (Transfer Drive) buttons, and Check Descriptor">
+                            <a href="v179-output-descriptor-import.png" target="_blank" rel="noopener">
+                                <img class="img-elevated" src="v179-output-descriptor-import.png" alt="Output Descriptor's Import tab, beside Build Single, Build Multi and Saved Wallets: Import a Wallet from Another App, with a paste box, Scan QR / UR / Courier and Load File (Transfer Drive) buttons, and Check Descriptor">
                             </a>
                             <figcaption>The <strong>Import</strong> tab of <strong>Output Descriptor</strong>.</figcaption>
                         </figure>
