@@ -454,13 +454,15 @@
                 <ul class="docs-list">
                     <li>
                         <strong>The Transfer Drive &mdash;</strong>
-                        The USB flash drive creates a dedicated partition for moving data in and out of the
-                        vault. This is the only point of contact between <strong>SafeKeepVault</strong>
-                        and external storage. When combined with the <strong>Courier Tool</strong>&mdash;our high-density
-                        QR tool&mdash;this creates a secure, bidirectional data flow.
+                        A separate part of your SafeKeep USB flash drive for moving files in and out of the vault,
+                        such as backups, wallet files and updates. There are two other ways to move things. You can carry
+                        transactions back and forth on <a href="#sign-flash-drive">an ordinary USB flash drive</a>, and the
+                        <strong>Courier Tool</strong> sends files and text as animated QR codes, with no drive at all. None
+                        of them connects <strong>SafeKeepVault</strong> to a network.
                         <ul style="margin: 0.65rem 0 0 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.93rem; color: var(--text-muted); line-height: 1.6;">
                             <li><strong>Seamless QR Unlocking:</strong> By storing your vault password in a manager on your mobile device, you can generate a QR code from that password (see Step 1). Simply display your phone to the host&rsquo;s webcam to unlock your encrypted vault instantly&mdash;combining elite cryptographic strength with a streamlined, convenient way to unlock your wallet. Keep the QR image inside the password manager, never in your photo library.</li>
-                            <li><strong>Port Security:</strong> About 30 seconds after boot, the vault blocks any new keyboard or mouse that is plugged in, to defend against &ldquo;BadUSB&rdquo; devices that pretend to be a keyboard and type commands. Other USB storage is never mounted. The only exceptions are a <strong>Coldcard</strong> or <strong>Trezor One</strong> used for co-signing, and a <a href="#security-keys">security key</a> used to unlock (only its FIDO2 part is let through). These can be plugged in at any time and can never act as a keyboard or mouse. File-based transfers should be managed by moving the drive between machines while the vault is powered down.</li>
+                            <li><strong>Port Security:</strong> About 30 seconds after boot, the vault blocks any new keyboard or mouse that is plugged in, to defend against &ldquo;BadUSB&rdquo; devices that pretend to be a keyboard and type commands. A <strong>Coldcard</strong> or <strong>Trezor One</strong> used for co-signing, and a <a href="#security-keys">security key</a> used to unlock (only its FIDO2 part is let through), can be plugged in at any time and can never act as a keyboard or mouse.</li>
+                            <li><strong>Other USB flash drives:</strong> SafeKeep uses a second flash drive only to carry transactions (since v1.72). It opens the drive as read-only, and writes to it only while saving a signed transaction. You can plug it in and take it out while the vault is open, except during a save. To move files on the Transfer Drive, use <strong>Power Off</strong> first, then take the SafeKeep flash drive to the other computer.</li>
                         </ul>
                     </li>
                 </ul>
