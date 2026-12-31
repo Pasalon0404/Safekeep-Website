@@ -198,7 +198,7 @@
                 <h2 class="section-heading">The secure chip isn&rsquo;t the whole story</h2>
                 <p>
                     Hardware wallets have one real strength that <strong>SafeKeepVault</strong> doesn&rsquo;t: a secure chip that
-                    keeps the key inside tamper-resistant hardware. But in 2026 each of the three biggest makers had a serious
+                    helps protect the key from someone who has the device. But in 2026 each of the three biggest makers had a serious
                     incident, and none of them involved breaking that chip:
                 </p>
                 <ul class="docs-list">
@@ -252,7 +252,7 @@
                             </tr>
                             <tr>
                                 <td>Secure element chip</td>
-                                <td class="col-skv"><span class="tag-no">No</span> &mdash; AES-256 encrypted partition (LUKS) + strong password</td>
+                                <td class="col-skv"><span class="tag-no">No</span> &mdash; AES-256 encrypted partition (LUKS), opened with a strong password or a security key</td>
                                 <td><span class="tag-yes">Yes</span> — Safe 3, 5 and 7 (older Model One and Model T: no)</td>
                                 <td><span class="tag-yes">Yes</span></td>
                                 <td><span class="tag-yes">Yes</span></td>
@@ -328,7 +328,7 @@
                 <div class="threat-grid">
                     <div class="threat-card">
                         <p class="threat-card-title">The secure-element gap</p>
-                        <p>This is the honest limit of any software-based signer, and no password closes it. To sign a transaction, <strong>SafeKeepVault</strong> must decrypt your seed into the RAM of a general-purpose computer — for that moment, your keys exist in plaintext on the CPU. A hardware wallet's secure element never does this: the private key is generated inside the chip, is never exportable, and signing happens on-die. A strong password protects your seed <em>at rest</em>; it cannot protect it <em>in use</em>. If the machine's firmware or hardware is compromised at the moment of signing, password strength is irrelevant. <strong>SafeKeepVault</strong> narrows this gap with a true air gap — there is no network path to carry off what's briefly in memory — but it cannot replicate the guarantee that the key never leaves tamper-resistant, independently certified silicon.</p>
+                        <p>This is the honest limit of any software-based signer, and no password closes it. To sign a transaction, <strong>SafeKeepVault</strong> must decrypt your seed into the RAM of a general-purpose computer — for that moment, your keys exist in plaintext on the CPU. A hardware wallet with a secure element protects the key better. How it does so varies: Ledger says its devices keep the key and sign inside the chip, while Coldcard and Trezor use the chip to protect the stored seed and sign on the device&rsquo;s main processor, which runs only that maker&rsquo;s firmware. A strong password protects your seed <em>at rest</em>; it cannot protect it <em>in use</em>. If the machine's firmware or hardware is compromised at the moment of signing, password strength is irrelevant. <strong>SafeKeepVault</strong> narrows this gap with a true air gap — there is no network path to carry off what's briefly in memory — but it cannot replicate the protection of a tamper-resistant chip in a device built only for signing.</p>
                     </div>
                     <div class="threat-card">
                         <p class="threat-card-title">Physical seizure</p>
@@ -337,7 +337,7 @@
                     </div>
                     <div class="threat-card">
                         <p class="threat-card-title">Hardware-level attacks</p>
-                        <p>Dedicated hardware wallets with secure element chips are designed to resist side-channel attacks (power analysis, glitching), and their keys never enter recoverable memory. <strong>SafeKeepVault</strong> runs on general-purpose hardware and does not have these protections — it is also, in principle, exposed to cold-boot / RAM-remanence attacks that read key material from memory immediately after a session. Turning the computer off, or pulling out the flash drive, doesn&rsquo;t erase memory: it fades, normally within seconds. In practice these attacks require sophisticated equipment and physical access at or just after signing — they are not a realistic threat for the vast majority of users, but they are a real advantage of purpose-built hardware.</p>
+                        <p>Dedicated hardware wallets with secure element chips are designed to resist side-channel attacks (power analysis, glitching). <strong>SafeKeepVault</strong> runs on general-purpose hardware and does not have these protections — it is also, in principle, exposed to cold-boot / RAM-remanence attacks that read key material from memory immediately after a session. Turning the computer off, or pulling out the flash drive, doesn&rsquo;t erase memory: it fades, normally within seconds. In practice these attacks require sophisticated equipment and physical access at or just after signing — they are not a realistic threat for the vast majority of users, but they are a real advantage of purpose-built hardware.</p>
                     </div>
                     <div class="threat-card">
                         <p class="threat-card-title">A compromised host BIOS</p>
@@ -397,7 +397,7 @@
                             </tr>
                             <tr>
                                 <td>Moving data in and out</td>
-                                <td class="col-skv">QR codes, plus the Courier for whole files (backups, PSBTs, wallet exports) and files on the flash drive</td>
+                                <td class="col-skv">QR codes, plus the Courier for whole files (backups, PSBTs, wallet exports), files on the flash drive, and transactions on any USB flash drive</td>
                                 <td>QR codes only</td>
                             </tr>
                             <tr>
@@ -445,7 +445,7 @@
                     key while <strong>SafeKeepVault</strong> holds another and does the setup and backups.
                 </p>
                 <p style="font-size: 0.82rem; color: var(--text-dim); margin-top: 0.5rem;">
-                    SeedSigner details from its <a href="https://github.com/SeedSigner/seedsigner" target="_blank" rel="noopener">project page</a>, as of v0.8.7 (November 2026).
+                    SeedSigner details from its <a href="https://github.com/SeedSigner/seedsigner" target="_blank" rel="noopener">project page</a>, as of v0.8.8 (December 2026).
                 </p>
             </section>
 

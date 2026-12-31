@@ -108,11 +108,11 @@
                     </li>
                     <li>
                         <span class="spec-label">Blocks fake keyboards</span>
-                        <span class="spec-desc">It talks only to your screen, keyboard, mouse, camera, the SafeKeep flash drive, a second flash drive if you carry transactions on one, a Coldcard or Trezor One if you co-sign with one, a security key if you unlock with one, and a USB printer if you print a SeedQR. It never prints over a network. About 30 seconds after it starts, any newly plugged-in keyboard or mouse is blocked, so a USB device pretending to be a keyboard can&rsquo;t type commands.</span>
+                        <span class="spec-desc">It talks only to your screen, keyboard, mouse, camera, the SafeKeep flash drive, a second flash drive if you carry transactions on one, a Coldcard or Trezor One if you co-sign with one, a security key if you unlock with one, and a USB printer if you print a SeedQR or a seed sheet. It never prints over a network. About 30 seconds after it starts, any newly plugged-in keyboard or mouse is blocked, so a USB device pretending to be a keyboard can&rsquo;t type commands.</span>
                     </li>
                     <li>
                         <span class="spec-label">Leaves your computer untouched</span>
-                        <span class="spec-desc">SafeKeepVault runs from memory and never opens your computer&rsquo;s own drive, so nothing from a session is written to it. Keys are cleared from memory when you lock or shut down.</span>
+                        <span class="spec-desc">SafeKeepVault runs from the flash drive and never opens your computer&rsquo;s own drive, so nothing from a session is written to it. Keys are cleared from memory when you lock or shut down.</span>
                     </li>
                 </ul>
             </section>
@@ -171,7 +171,7 @@
                     <li><span class="tool-name">Wallet Record</span><span class="tool-sub">Print a one-page record of a wallet</span></li>
                     <li><span class="tool-name">Message Signer</span><span class="tool-sub">Prove you own an address</span></li>
                     <li><span class="tool-name">Courier Tool</span><span class="tool-sub">Send data to another device by QR code</span></li>
-                    <li><span class="tool-name">Private Notes</span><span class="tool-sub">Keep private notes in the vault</span></li>
+                    <li><span class="tool-name">Private Notes</span><span class="tool-sub">Keep private notes and documents in the vault</span></li>
                     <li><span class="tool-name">2FA Backup</span><span class="tool-sub">Back up authenticator app codes</span></li>
                 </ul>
             </section>
@@ -225,7 +225,7 @@
                 <figcaption>
                     Private Notes &mdash; store recovery instructions, multisig coordination
                     details, or configuration notes sealed inside your encrypted vault.
-                    Protected by full-disk encryption.
+                    Protected by the vault&rsquo;s own encryption.
                 </figcaption>
             </figure>
 

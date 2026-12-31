@@ -331,6 +331,7 @@
                             <li><a href="#sign-hardware">Co-signing with a Coldcard or Trezor</a></li>
                             <li><a href="#sign-qr-hardware">Co-signing with a QR hardware wallet</a></li>
                             <li><a href="#sign-hardware-only">Signing with only a hardware wallet</a></li>
+                            <li><a href="#sign-check">Every signature is checked</a></li>
                             <li><a href="#sign-export">Exporting the result</a></li>
                             <li><a href="#sign-transfer-hub">Exporting via the Transfer Hub</a></li>
                         </ul>
@@ -341,6 +342,7 @@
                             <li><a href="#seed-storage">Seed storage</a></li>
                             <li><a href="#coldcard-send">Sending a passphrase or seed to a Coldcard</a></li>
                             <li><a href="#trezor-settings">Trezor settings and recovery</a></li>
+                            <li><a href="#factory-reset">Factory Reset</a></li>
                         </ul>
                     </li>
                     <li><a href="#security-keys">Unlocking with a security key</a>
@@ -756,7 +758,7 @@
                     <li>
                         <strong>Encrypted backup (.7z) &mdash;</strong>
                         Import a previously encrypted vault archive created using the Encrypted Backup tool. This
-                        brings back everything the backup holds: your seed, Seed Vault, notes, documents, passphrases, 2FA codes and Device Options. It replaces what is in the vault now, so on a flash drive you already use, make a new backup first. A backup that isn&rsquo;t
+                        brings back everything the backup holds: your seed, Seed Vault, saved wallets, notes, documents, passphrases, 2FA codes and Device Options. It replaces what is in the vault now, so on a flash drive you already use, make a new backup first. A backup that isn&rsquo;t
                         on the flash drive yet can be received with the Courier: <strong>Receive a Backup with the
                         Courier</strong>.
                     </li>
@@ -896,6 +898,13 @@
                     Before every seed, SafeKeep tests that random number generator and makes no seed if its
                     output looks broken.
                 </p>
+                <p>
+                    In Mixed and Verifiable Dice, your seed&rsquo;s words appear under the meter as you add randomness (since v1.74).
+                    Every roll, card or mouse movement changes them. The last word appears only on the result, so the screen never
+                    shows a usable seed before it&rsquo;s made. When you make a seed from the Entropy Generator tool, the result also
+                    offers <strong>Save to the Seed Vault</strong>: name the seed, check <strong>I&rsquo;ve written these words
+                    down</strong>, and save. See <a href="#seed-vault">Seed Vault</a>.
+                </p>
 
                 <figure class="os-showcase">
                     <a href="dice-fairness.png" target="_blank" rel="noopener">
@@ -955,7 +964,7 @@
                     backup, whether the Transfer Drive is ready, and the SafeKeep version. Since v1.71 it also says
                     when something in your vault has changed since your last Encrypted Backup, for example
                     &ldquo;2 new notes, 1 edited document, 2FA codes changed&rdquo;, with a <strong>Back up now</strong>
-                    button, and lists items that weren&rsquo;t in that backup. Since v1.76 it notices changes to the Seed Vault too. SafeKeep tracks this by recording each
+                    button, and lists items that weren&rsquo;t in that backup. <strong>Not now</strong> quiets the reminder until something else changes, 7 days pass or you make a new backup (since v1.74). Since v1.76 it notices changes to the Seed Vault too. SafeKeep tracks this by recording each
                     file&rsquo;s name, size and a fingerprint at each backup, never its contents; after a backup made
                     with an earlier version, your next backup starts tracking. The version line shows
                     <strong>Update ready on the Transfer Drive</strong> when a newer update file is there. Below them,
@@ -1426,8 +1435,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <li>
                         <strong>Pair the device (once) &mdash;</strong>
                         At the bottom of the Dashboard, open <strong>Device Options</strong> and click
-                        <strong>Pair Coldcard</strong> or <strong>Pair Trezor</strong>. The vault only ever
-                        talks to the device paired here. To unlock a Trezor, click your PIN on a grid of
+                        <strong>Pair Coldcard</strong> or <strong>Pair Trezor</strong>. For
+                        co-signing, the vault uses only the device paired here. To unlock a Trezor, click your PIN on a grid of
                         blank buttons, matching the shuffled numbers shown on the Trezor&rsquo;s screen.
                     </li>
                     <li>
@@ -1521,6 +1530,23 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     </a>
                     <figcaption>In a <strong>Temporary Session</strong>, <strong>Sign with Hardware Wallet</strong> opens the PSBT Signer with no seed loaded. <strong>Unlock my vault instead</strong> goes back to the unlock prompt.</figcaption>
                 </figure>
+
+                <h3 class="sub-heading" id="sign-check">Every signature is checked</h3>
+                <p>
+                    Since v1.73, the PSBT Signer checks every signature in the transaction, including those from other
+                    devices. Each Bitcoin signature uses a secret one-time number, the nonce. If a key ever uses the same
+                    nonce for two different payments, anyone who sees both signatures can work out that private key.
+                </p>
+                <ul class="docs-list">
+                    <li><strong>All is well &mdash;</strong> you see one line, such as <strong>Signatures checked: 2 of 2 valid, no reused nonces</strong>.</li>
+                    <li><strong>Don&rsquo;t send this transaction &mdash;</strong> a key used the same nonce twice. The warning names the key, and SafeKeep holds back the QR code and file buttons, because sending the transaction is what would expose the key.</li>
+                    <li><strong>A signature doesn&rsquo;t match &mdash;</strong> a warning names it, and SafeKeep doesn&rsquo;t finalize that part.</li>
+                </ul>
+                <p>
+                    SafeKeep also remembers a short fingerprint of each signature it has seen (never keys, amounts or addresses),
+                    so it can catch a nonce reused from an earlier transaction. It can&rsquo;t detect nonces that are all
+                    different but predictable.
+                </p>
 
                 <h3 class="sub-heading" id="sign-export">Exporting the result</h3>
                 <p>
@@ -1785,6 +1811,14 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         Theme, display scale, screen brightness, sound and the idle timers are saved in your encrypted vault and
                         restored on every boot. Temporary Sessions never read or save them.
                     </li>
+                    <li id="factory-reset">
+                        <strong>Factory Reset &mdash;</strong>
+                        At the end of Device Options, <strong>Wipe Device</strong> permanently erases everything in the encrypted vault: your
+                        seed, Seed Vault, saved wallets, notes, documents, passphrases, 2FA codes and settings. Then SafeKeep restarts and sets up a
+                        new vault. This can&rsquo;t be undone, so make sure you have your written words and an Encrypted Backup first.
+                        SafeKeep asks for three words of the seed that is loaded, waits 30 seconds, and has you type
+                        <strong>DESTROY</strong>. The Transfer Drive isn&rsquo;t touched, so delete any files you don&rsquo;t want there yourself.
+                    </li>
                 </ul>
                 <figure class="os-showcase">
                     <a href="v158-seed-storage.png" target="_blank" rel="noopener">
@@ -1887,6 +1921,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     The menu waits 1 second on a flash drive flashed with v1.70 or later, and 3 seconds on one updated
                     in place. Press an arrow key to stop it and choose. On some Macs the menu works only with the
                     built-in keyboard, not an external one.
+                </p>
+                <p id="safe-mode">
+                    <strong>Black screen?</strong> The same menu has <strong>SafeKeepVault (Safe Mode)</strong>, which starts with basic
+                    graphics. Try it if the screen stays black or garbled after you choose SafeKeepVault.
                 </p>
 
                 <h3 class="sub-heading" id="vault-size">Vault size</h3>
@@ -2082,9 +2120,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     </li>
                     <li id="output-descriptor">
                         <strong>Output Descriptor &mdash;</strong>
-                        Has three tabs: <strong>Build Single</strong>, <strong>Build Multi</strong> and
-                        <strong>Import</strong>. Your saved wallets are kept here too (they are no longer listed on
-                        the Dashboard). Builds wallet configurations for single-signature, multisig and Silent Payment setups.
+                        Has four tabs: <strong>Build Single</strong>, <strong>Build Multi</strong>,
+                        <strong>Import</strong> and <strong>Saved Wallets</strong>. Builds wallet configurations for single-signature, multisig and Silent Payment setups.
                         Export and import directly into any compatible wallet, or export a watch-only import
                         file for Bitcoin Core. <strong>Export Addresses (.csv)</strong> saves a list of the wallet&rsquo;s
                         addresses: choose how many, from 1 to 10,000, starting at the first address (index 0), and
@@ -2124,6 +2161,14 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         and each key&rsquo;s fingerprint, derivation path and extended public key, with the key from this
                         seed marked. It also sets the form to that wallet: for a multisig, the other cosigners&rsquo; keys are filled
                         in, so <strong>Generate Descriptor</strong> rebuilds the same wallet.
+                        <br><br>
+                        <strong id="descriptor-backup">Encrypted backup</strong> (since v1.73): a multisig wallet can&rsquo;t be found or spent from
+                        its seeds alone. You also need its descriptor, but a plain copy shows whoever finds it every address and
+                        balance. On the <strong>Saved Wallets</strong> tab, <strong>Encrypted backup</strong> makes a copy that opens
+                        only with one of that wallet&rsquo;s own keys. Keep it as a QR code, a file on the Transfer Drive or a
+                        printout. To open one, use <strong>Open an encrypted backup</strong> on the same tab: SafeKeep tries the seed in use
+                        and the seeds in your Seed Vault. It isn&rsquo;t a seed backup: it holds no private key and can&rsquo;t spend
+                        anything. Its format, BIP-138, is still a draft, so keep a plain copy of the descriptor somewhere safe too.
                         <br><br>
                         Each cosigner also has <strong>Coldcard (USB)</strong> and <strong>Trezor (USB)</strong> buttons.
                         Plug the device into the offline SafeKeep computer and click one: SafeKeep reads the device&rsquo;s
@@ -2217,7 +2262,12 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         Everything inside is sealed &mdash; file names included &mdash; until the
                         correct password is entered. A <strong>Select all</strong> box checks every item in one click
                         (since v1.71); <strong>Master Seed</strong> keeps its own warning, where you type
-                        &ldquo;Yes&rdquo;. Type the password twice, or scan it once from a QR code.
+                        &ldquo;Yes&rdquo;. With it, choose <strong>Master seed only</strong> or <strong>Master seed and the Seed
+                        Vault&rsquo;s seeds</strong> (since v1.74). If the backup would hold enough keys to spend from one of your saved
+                        multisig wallets, SafeKeep names the wallet and offers <strong>Back up the master seed only</strong>. It
+                        can&rsquo;t check wallets you haven&rsquo;t saved, or keys used with a passphrase.
+                        Saved wallets are backed up under <strong>Application Settings</strong>.
+                        Type the password twice, or scan it once from a QR code.
                         A bar shows how strong the password is, and a weak one is refused: a backup can be copied
                         to a computer and guessed far faster than the vault. Your vault password works if it came
                         from a password manager or is 6 or more random words. A vault that opens with security keys
@@ -2229,7 +2279,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         (since v1.76), and restores nothing. The list shown before a Restore includes them too.
                         <br><br>
                         <strong>Restoring</strong> replaces everything in the vault, so make a new backup first. It brings back
-                        only your data: notes, passphrases, 2FA codes, Device Options, documents, master seed and Seed Vault.
+                        only your data: notes, passphrases, 2FA codes, Device Options, saved wallets, documents, master seed and Seed Vault.
                         Anything else in a backup is skipped (since v1.69). A backup of 2FA codes alone can be restored too.
                         <em>In v1.69 to v1.75, Restore left out the Seed Vault and still said it had worked. The backup files
                         are complete: restore the same backup again with v1.78 or later (see
@@ -2338,7 +2388,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <strong>Get a blank template first</strong> if you&rsquo;re copying by hand. Print a 21&times;21 or 25&times;25 template
                     from <a href="print-qr.html">Print QR</a> at 100% scale. It&rsquo;s empty, so any printer is fine. A 12-word Compact code
                     is 21&times;21, and a 24-word Compact or 12-word Standard code is 25&times;25. A 24-word Standard code is 29&times;29, and
-                    Print QR has no template for that size, so use Compact format if you want a template.
+                    Print QR has no template for that size: click <strong>Print Blank Grid</strong> in the Seed QR Code tool to make one.
                 </p>
                 <p><strong>Trace It on the Screen</strong> shows the code on a white screen at the template&rsquo;s real size (85.68 mm for 21&times;21, 87.88 mm for 25&times;25).</p>
                 <ol class="wallet-steps">
@@ -2400,6 +2450,12 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     drive entirely, print from a Temporary Session instead.
                 </p>
                 <p>When the page is out, switch the printer off, then check the printout with <strong>Scan to Verify</strong>.</p>
+                <p id="print-seed-sheets">
+                    <strong>Seed sheets too (since v1.74).</strong> <strong>Print on a USB Printer</strong> also prints the sheet for a
+                    BIP-85 child seed, and for each Seed XOR or Shamir share while you write that share down. The words and QR code go
+                    straight to the printer, with no PDF and no print queue. Use the same care: your own printer, connected by USB, and
+                    switched off afterwards. Other sheets, such as the Wallet Record, are made as a PDF.
+                </p>
                 <figure class="os-showcase">
                     <a href="v163-seedqr-print.png" target="_blank" rel="noopener">
                         <img class="img-elevated" src="v163-seedqr-print.png" alt="The print screen: a page preview with the SeedQR and fingerprint, the printer's name, Size and Template size controls, the fingerprint box, safety notes, and the Print button">
