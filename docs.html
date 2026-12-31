@@ -1374,6 +1374,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                 </p>
                 <ul class="docs-list">
                     <li><strong>Which wallet it spends from &mdash;</strong> if you saved your wallet in the <strong>Output Descriptor</strong> tool (see <a href="#output-descriptor">Output Descriptor</a>), a banner names the saved wallet the inputs come from, or warns when an input matches none of your saved wallets. A change output that is one of your saved wallet&rsquo;s own addresses is marked verified, even when the PSBT leaves out the multisig details.</li>
+                    <li id="unusual-change"><strong>Where your change goes &mdash;</strong> change is shown as verified only when it goes to an address where a wallet app would normally look (since v1.79). Otherwise SafeKeep shows <strong>UNUSUAL CHANGE ADDRESS</strong> with the reason, and you must confirm that you expected it before you can sign. A tampered wallet app could do this to hide your money, so if you didn&rsquo;t expect it, don&rsquo;t sign. It can also happen with an honest transaction, because some wallet apps, such as Bitcoin Core, can send change to a different address type than the coins being spent. In that case, check that the account named in the warning is one you use. If you save that wallet in <a href="#output-descriptor">Output Descriptor</a>, SafeKeep recognizes its change.</li>
                     <li><strong>Summary &mdash;</strong> how much you are sending, the mining fee, the <strong>total leaving your wallet</strong>, and the change coming back. Open <strong>Spending N inputs</strong> to see each input&rsquo;s amount, address, saved wallet and, for multisig, how many signatures it has so far.</li>
                     <li><strong>Lock time and replace-by-fee &mdash;</strong> whether the transaction can&rsquo;t be mined before a certain block or date, and whether its fee can be raised later. An input that is time-locked (for example an inheritance or recovery path) gets a warning.</li>
                     <li><strong>Compare with the address you were given &mdash;</strong> on each destination card, paste or scan the address the recipient gave you. SafeKeep compares every character and shows <strong>Identical</strong>, or <strong>Different address. Don&rsquo;t sign</strong> with the differences highlighted. It never checks the verification box for you.</li>
@@ -2107,6 +2108,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         hidden until the passphrase is confirmed. A passphrase loaded from the Library doesn&rsquo;t need
                         retyping.
                         <br><br>
+                        Changing anything you entered takes the old descriptor away, so click <strong>Generate Descriptor</strong>
+                        again to see the new one (since v1.79). <em>Before that, the old one stayed on screen: see
+                        <a href="download.html#after-v1-79">what to check after updating</a>.</em>
+                        <br><br>
                         <strong>Save to Vault</strong>: give a built or imported descriptor a name and click
                         <strong>Save Wallet</strong>. The vault keeps it in the encrypted partition, and the
                         <strong>PSBT Signer</strong> then shows which of your wallets a transaction spends from and
@@ -2158,7 +2163,10 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         scanned, pasted or loaded descriptor is checked at once: SafeKeep checks the checksum, refuses private keys, and shows the first
                         receive and change addresses worked out from the descriptor. No seed is needed: without one the
                         result is <strong>WATCH-ONLY</strong>; with a seed loaded it still says <strong>MATCH</strong> or
-                        <strong>MISMATCH</strong> and which key is yours. Name it and click <strong>Save Wallet</strong> to keep it in
+                        <strong>MISMATCH</strong> and which key is yours. Editing the text takes the last
+                        <strong>MATCH</strong> away, so check it again (since v1.79). SafeKeep also warns you when a key was
+                        made for a different address type, because other wallet apps may look for the money at different
+                        addresses (since v1.79). Name it and click <strong>Save Wallet</strong> to keep it in
                         the vault for the PSBT Signer and Show an address, in one step. <strong>Use This Descriptor (watch-only)</strong> loads it into
                         the tool, so the Receive panel, the address list (.csv), the Bitcoin Core export, the QR code and
                         Print PDF all work for it; the PDF leaves out the seed and passphrase rows. A descriptor without the
@@ -2222,8 +2230,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         only your data: notes, passphrases, 2FA codes, Device Options, documents, master seed and Seed Vault.
                         Anything else in a backup is skipped (since v1.69). A backup of 2FA codes alone can be restored too.
                         <em>In v1.69 to v1.75, Restore left out the Seed Vault and still said it had worked. The backup files
-                        are complete: restore the same backup again with v1.78 (see
-                        <a href="download.html#after-v1-78">what to check after updating</a>).</em>
+                        are complete: restore the same backup again with v1.78 or later (see
+                        <a href="https://github.com/Pasalon0404/SafeKeepVault/releases/tag/v1.78" target="_blank" rel="noopener">the v1.78 checks</a>).</em>
                         <br><br>
                         Since v1.68 a backup can include your <a href="#documents">Documents</a> (the
                         <strong>Documents</strong> item), and restoring shows how many documents a backup holds. In a backup
@@ -2239,7 +2247,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         work, such as Sparrow&rsquo;s wallet export). The vault checks the descriptor&rsquo;s checksum, refuses
                         one containing private keys, and works out the wallet type, M-of-N, script, keys and first receiving
                         address. If a key in the descriptor is missing its <code>&hellip;/&lt;0;1&gt;/*</code> path, the vault
-                        warns you instead of showing an address. Then add a title and purpose, give each key a plain-language
+                        warns you instead of showing an address. It also warns you when a key was made for a different
+                        address type (since v1.79). Then add a title and purpose, give each key a plain-language
                         name (&ldquo;Dave&rsquo;s Coldcard &mdash; home safe&rdquo;), and mark which keys need a passphrase.
                         Nothing you type is saved in the browser.
                         On the printed record each key appears by its name only. For a key with a passphrase, the
@@ -2257,7 +2266,8 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                     <li>
                         <strong>Message Signer &mdash;</strong>
                         BIP-322 message signing. Proves address ownership with a verifiable proof
-                        without moving any coins.
+                        without moving any coins. Changing the message, the address or anything else you entered clears
+                        the old result (since v1.79).
                     </li>
                     <li>
                         <strong>Courier Tool &mdash;</strong>
@@ -2305,7 +2315,7 @@ bitcoin-cli -rpcwallet=safekeep-watch importdescriptors "$(cat SAFEKEEP-CORE-IMP
                         Each account keeps its own number of seconds per code (since v1.78); most use 30. A QR code with
                         no secret in it is refused. <em>If you saved an account whose code doesn&rsquo;t change every 30 seconds
                         before v1.78, scan its setup QR code again and save (see
-                        <a href="download.html#after-v1-78">what to check after updating</a>).</em>
+                        <a href="https://github.com/Pasalon0404/SafeKeepVault/releases/tag/v1.78" target="_blank" rel="noopener">the v1.78 checks</a>).</em>
                     </li>
                 </ul>
 
